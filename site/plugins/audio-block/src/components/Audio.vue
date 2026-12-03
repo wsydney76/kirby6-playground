@@ -1,6 +1,6 @@
 <template>
     <k-block-figure
-        :is-empty="!source.url"
+        :is-empty="!source"
         empty-icon="audio-file"
         empty-text="No file selected yet …"
         @open="open"
@@ -8,13 +8,11 @@
     >
         <div class="k-block-type-audio-wrapper">
             <div class="k-block-type-audio-poster">
-
-                    <img
-                        v-if="poster.url"
-                        :src="poster.url"
-                        alt=""
-                    >
-
+                <k-image-frame
+                    v-if="poster"
+                    :file="poster"
+                    fit="cover"
+                />
             </div>
             <div @dblclick.stop>
                 <k-writer-input
@@ -41,8 +39,9 @@
                     class="k-block-type-audio-description"
                     @input="update({ description: $event })"
                 />
+
                 <audio class="k-block-type-audio-element" controls>
-                    <source :src="source.url" :type="mime">
+                    <source :src="source">
                 </audio>
             </div>
         </div>
@@ -53,7 +52,7 @@
 export default {
     data() {
         return {
-            mime: null
+            mime: 'audio/mpeg'
         };
     },
     computed: {
@@ -62,9 +61,12 @@ export default {
         },
         source() {
             return this.content.source[0] || {};
+        },
+        raw() {
+            return this.content;
         }
     },
-    watch: {
+    /*watch: {
         "source.link": {
             handler (link) {
                 if (link) {
@@ -75,7 +77,7 @@ export default {
             },
             immediate: true
         }
-    }
+    }*/
 };
 </script>
 
@@ -85,20 +87,28 @@ export default {
     background: #020617;
     color: white;
 }
+
 .k-block-type-audio-poster {
     width: 12rem;
     margin-right: 1rem;
     background: #333;
     flex-shrink: 0;
 }
+
 .k-block-type-audio-title,
 .k-block-type-audio-subtitle {
     font-size: 1.5rem;
 }
 
-.k-block-type-audio-poster img {
-    object-fit: cover;
-    object-position: center;
+.k-block-type-audio-poster figure {
+    flex-shrink: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.k-block-type-audio-poster figure img {
+    object-fit: cover !important;
+    object-position: center !important;
     height: 100%;
     width: 100%;
 }
@@ -106,13 +116,16 @@ export default {
 .k-block-type-audio-title {
     font-weight: 600;
 }
+
 .k-block-type-audio-subtitle {
     margin-bottom: 1rem;
     color: #D5E1FF;
 }
+
 .k-block-type-audio-description {
     line-height: 1.5;
 }
+
 .k-block-type-audio-element {
     margin-top: 2rem;
     margin-bottom: 1rem;

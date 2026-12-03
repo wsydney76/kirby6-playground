@@ -16,7 +16,7 @@ fields:
     label:
       en: Company logo or portrait
       de: Firmenlogo oder Portrait
-    type: files
+    type: filepicker
     layout: cardlets
     image:
       cover: true

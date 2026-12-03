@@ -8,6 +8,7 @@ panel.plugin("wsydney76/testimonial", {
       },
       template: `
         <blockquote class="k-block-type-testimonial-quote" @dblclick="open">
+
           <k-writer-input
             ref="quote"
             :inline="true"
@@ -16,16 +17,17 @@ panel.plugin("wsydney76/testimonial", {
             :placeholder="field('quote').placeholder"
             @input="update({ quote: $event })"
           />
+
           <footer>
-            <figure class="k-block-type-testimonial-voice">
-              <img
-                v-if="image.url"
-                :src="image.url"
-                width="100px"
-                height="100px"
+            <div class="k-block-type-testimonial-voice">
+              <k-image-frame
+                :file="image"
+
+                fit="cover"
                 :alt="'Photo of ' + content.name"
-              >
-              <figcaption>
+              />
+
+              <div>
                 <k-writer-input
                   ref="name"
                   :inline="true"
@@ -52,8 +54,8 @@ panel.plugin("wsydney76/testimonial", {
                     @input="update({ company: $event })"
                   />
                  </div>
-               </figcaption>
-            </figure>
+               </div>
+            </div>
           </footer>
         </blockquote>
       `

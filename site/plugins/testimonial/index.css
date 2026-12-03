@@ -5,13 +5,13 @@
   color: light-dark(rgb(71, 85, 105), var(--color-text));
 }
 
-.k-block-type-testimonial img {
+/*.k-block-type-testimonial img {
   object-fit: cover;
   height: 100px;
   width: 100px;
   margin-right: 1rem;
   border-radius: 9999px;
-}
+}*/
 
 .k-block-type-testimonial-quote {
   font-weight: bold;
@@ -34,9 +34,15 @@
   align-items: center;
 }
 
-.k-block-type-testimonial-voice img {
+.k-block-type-testimonial-voice figure {
   flex-shrink: 0;
   margin-right: 10px;
+  height: 100px;
+  width: 100px;
+}
+
+.k-block-type-testimonial-voice img {
+  border-radius: 9999px;
 }
 
 .k-block-type-testimonial-voice input {

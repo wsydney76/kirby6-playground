@@ -37,7 +37,7 @@ tabs:
           home: sections/home
           pages: sections/pages
           topics: sections/topics
-          kitchensinks: sections/kitchensinks
+          # kitchensinks: sections/kitchensinks
 
   - label:
       en: Site-wide settings
