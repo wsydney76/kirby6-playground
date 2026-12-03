@@ -1,16 +1,18 @@
 title: Default page
 
+fields:
+  featuredImage: fields/featuredImage
+  bodyContent: fields/bodyContent
+  files: sections/files
+
 columns:
   main:
     width: 2/3
-    sections:
-      fields:
-        type: fields
-        fields:
-          featuredImage: fields/featuredImage
-          bodyContent: fields/bodyContent
+    fields:
+      - featuredImage
+      - bodyContent
   sidebar:
     width: 1/3
-    sections:
-      files: sections/files
+    fields:
+      - files
 

@@ -43,7 +43,7 @@ tabs:
 
   # custom: kitchensink/tabs/custom
 
-  layout: kitchensink/tabs/layout
+  # layout: kitchensink/tabs/layout
 
   # plugins: kitchensink/tabs/plugins
 

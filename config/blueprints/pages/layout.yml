@@ -1,29 +1,30 @@
 title: Layout page
 
+fields:
+  featuredImage:
+    extends: fields/featuredImage
+    layout: cards
+    image:
+      ratio: 3/1
+    size: full
+  layout: fields/layout
+  files: sections/files
+  addresses: fields/addresses
+
 tabs:
   - label: Content
     columns:
       main:
         width: 3/4
-        sections:
-          fields:
-            type: fields
-            fields:
-              featuredImage:
-                extends: fields/featuredImage
-                layout: cards
-                image:
-                  ratio: 3/1
-                size: full
-              layout: fields/layout
+        fields:
+          - featuredImage
+          - layout
       sidebar:
         width: 1/4
-        sections:
-          files: sections/files
-  - label: Adresses
-    sections:
-      addressesfields:
-        type: fields
         fields:
-          addresses: fields/addresses
+          - files
+  - label: Adresses
+    fields:
+      - addresses
+
 

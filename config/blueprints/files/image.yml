@@ -7,20 +7,22 @@ title: Image
 # when this blueprint is used, which allows you to control what users can upload.
 # More about file blueprints: https://getkirby.com/docs/reference/panel/blueprints/file
 
+fields:
+  alt:
+    extends: fields/text
+    label:
+      en: Alternative text
+      de: Alternativer Text
+  copyright:
+    extends: fields/text
+    label: Copyright
+
 accept:
   type: image
 
 columns:
   - width: 1/2
-    sections:
-      meta:
-        type: fields
-        fields:
-          alt:
-            extends: fields/text
-            label:
-              en: Alternative text
-              de: Alternativer Text
-          copyright:
-            extends: fields/text
-            label: Copyright
+    fields:
+      - alt
+      - copyright
+

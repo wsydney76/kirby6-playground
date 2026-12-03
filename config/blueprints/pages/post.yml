@@ -1,6 +1,29 @@
 title: Post
 num: date
 
+# TODO: field meta: fields/meta gives error
+# "Referenced field "meta" is not defined in fields"
+
+fields:
+  bodyContent: fields/bodyContent
+  featuredImage: fields/featuredImage
+  subheading:
+    extends: fields/text
+    label:
+      en: Subheading
+      de: Unterüberschrift
+  author: fields/author
+  date:
+    extends: fields/date
+    label:
+      en: Post date
+      de: Beitragsdatum
+    required: true
+  topics: fields/topics
+  files: sections/files
+
+  # meta: fields/meta
+
 create:
   fields:
     - subheading
@@ -8,15 +31,17 @@ columns:
   main:
     width: 2/3
     fields:
-      bodyContent: fields/bodyContent
+      - bodyContent
 
   sidebar:
     width: 1/3
-    sections:
-      fields:
-        type: fields
-        fields:
-          meta: fields/meta
-      files: sections/files
+    fields:
+      - featuredImage
+      - subheading
+      - author
+      - date
+      - topics
+      - files
+
 
 
