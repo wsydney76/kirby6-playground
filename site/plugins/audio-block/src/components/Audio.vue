@@ -1,6 +1,6 @@
 <template>
     <k-block-figure
-        :is-empty="!source"
+        :is-empty="!audioFile"
         empty-icon="audio-file"
         empty-text="No file selected yet …"
         @open="open"
@@ -12,7 +12,7 @@
                     v-if="poster"
                     :file="poster"
                     fit="cover"
-                />
+                ></k-image-frame>
             </div>
             <div @dblclick.stop>
                 <k-writer-input
@@ -21,27 +21,31 @@
                     :placeholder="field('title').placeholder"
                     :value="content.title"
                     class="k-block-type-audio-title"
-                    @input="update({ title: $event })"
-                />
+                    @input="update({ title: $event })"></k-writer-input>
+
                 <k-writer-input
                     :inline="true"
                     :marks="false"
                     :placeholder="field('subtitle').placeholder"
                     :value="content.subtitle"
                     class="k-block-type-audio-subtitle"
-                    @input="update({ subtitle: $event })"
-                />
+                    @input="update({ subtitle: $event })"></k-writer-input>
+
                 <k-writer-input
                     :inline="true"
                     :marks="false"
                     :placeholder="field('description').placeholder"
                     :value="content.description"
                     class="k-block-type-audio-description"
-                    @input="update({ description: $event })"
-                />
+                    @input="update({ description: $event })"></k-writer-input>
 
-                <audio class="k-block-type-audio-element" controls>
-                    <source :src="source">
+                <audio
+                    v-if="audioFile"
+                    :key="audioFile.url"
+                    class="k-block-type-audio-element"
+                    controls
+                >
+                    <source :src="audioFile.url" :type="audioFile.mime" />
                 </audio>
             </div>
         </div>
@@ -52,32 +56,49 @@
 export default {
     data() {
         return {
-            mime: 'audio/mpeg'
+            audioFile: null
         };
     },
+
     computed: {
         poster() {
-            return this.content.poster[0] || {};
+            return this.content.poster?.[0] ?? null;
         },
+
         source() {
-            return this.content.source[0] || {};
-        },
-        raw() {
-            return this.content;
+            return this.content.source?.[0] ?? null;
         }
     },
-    /*watch: {
-        "source.link": {
-            handler (link) {
-                if (link) {
-                    this.$api.get(link).then(file => {
-                        this.mime = file.mime;
-                    });
+
+    watch: {
+        source: {
+            immediate: true,
+
+            async handler(source, _previous, onCleanup) {
+                this.audioFile = null;
+
+                if (!source?.startsWith("file://")) {
+                    return;
                 }
-            },
-            immediate: true
+
+                let current = true;
+                onCleanup(() => {
+                    current = false;
+                });
+
+                try {
+                    const uuid = source.slice("file://".length);
+                    const file = await this.$api.get(`files/@${encodeURIComponent(uuid)}`);
+
+                    if (current && file.url) {
+                        this.audioFile = file;
+                    }
+                } catch {
+                    // Keep the player hidden if the file is unavailable.
+                }
+            }
         }
-    }*/
+    }
 };
 </script>
 
