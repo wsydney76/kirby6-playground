@@ -23,7 +23,7 @@ fields:
       en: Posts in progress
       de: Beiträge in Bearbeitung
   drafts:
-    extends: sections/posts
+    extends: fields/postlist
     label:
       en: Drafts
       de: Entwürfe
@@ -32,7 +32,7 @@ fields:
       en: The page is in draft mode and is only visible after login or via the secret link
       de: Die Seite ist im Entwurfsmodus und ist nur nach Anmeldung oder über den geheimen Link sichtbar
   listed:
-    extends: sections/posts
+    extends: fields/postlist
     label:
       en: Listed
       de: Gelistet
@@ -46,7 +46,7 @@ fields:
     limit: 50
     status: listed
   unlisted:
-    extends: sections/posts
+    extends: fields/postlist
     label:
       en: Unlisted
       de: Ungelistet

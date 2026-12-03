@@ -8,7 +8,7 @@ fields:
       en: Main topics
       de: Hauptthemen
     template: topic
-  files: sections/files
+  files: fields/filelist
 
 columns:
   main:

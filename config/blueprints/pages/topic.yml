@@ -13,7 +13,7 @@ fields:
       en: There are no sub topics yet.
       de: Es gibt noch keine Unterthemen.
     template: topic
-  files: sections/files
+  files: fields/filelist
 columns:
   main:
     width: 2/3

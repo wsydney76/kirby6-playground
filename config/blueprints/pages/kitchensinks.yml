@@ -6,17 +6,17 @@ icon: 📖
 
 fields:
   drafts:
-    extends: sections/kitchensinks
+    extends: fields/kitchensinklist
     label: Drafts
     status: draft
 
   unlisted:
-    extends: sections/kitchensinks
+    extends: fields/kitchensinklist
     label: In Review
     status: unlisted
 
   listed:
-    extends: sections/kitchensinks
+    extends: fields/kitchensinklist
     label: Published
     status: listed
     size: huge

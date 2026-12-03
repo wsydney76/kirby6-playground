@@ -153,7 +153,6 @@ columns:
         text:
           - "Nope"
           - "Yay!"
-          -
       checkboxesField:
         extends: kitchensink/fields/options
         label: Checkboxes Field

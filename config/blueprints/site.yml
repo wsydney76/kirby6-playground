@@ -48,20 +48,20 @@ fields:
     label:
       en: Files
       de: Dateien
-  stats: /sections/postStats
+  stats: /fields/postStats
   posts:
-    extends: sections/posts
+    extends: fields/postlist
     label:
       en: Posts
       de: Beiträge
     limit: 6
     layout: cardlets
     parent: kirby.page("posts")
-  home: sections/home
-  pages: sections/pages
-  topics: sections/topics
-  kitchensinks: sections/kitchensinks
-  files: sections/files
+  home: fields/home
+  pages: fields/pagelist
+  topics: fields/topiclist
+  kitchensinks: fields/kitchensinklist
+  files: fields/filelist
 
 tabs:
   - label:

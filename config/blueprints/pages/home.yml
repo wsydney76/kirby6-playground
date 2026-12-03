@@ -3,7 +3,7 @@ title: Home page
 fields:
   featuredImage: fields/featuredImage
   bodyContent: fields/bodyContent
-  files: sections/files
+  files: fields/filelist
 
 columns:
   main:

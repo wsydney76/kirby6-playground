@@ -20,7 +20,7 @@ fields:
       de: Beitragsdatum
     required: true
   topics: fields/topics
-  files: sections/files
+  files: fields/filelist
 
   # meta: fields/meta
 
