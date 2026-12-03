@@ -23,8 +23,8 @@
   },
   "homepage": "https://github.com/wsydney76/kirby4-playground#readme",
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.9",
-    "kirbyup": "^3.1.12",
+    "@tailwindcss/typography": "^0.5.4",
+    "kirbyup": "^3.5.1",
     "tailwindcss": "^4.1.10"
   }
 }
