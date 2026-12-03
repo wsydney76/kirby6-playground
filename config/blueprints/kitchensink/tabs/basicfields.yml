@@ -257,4 +257,46 @@ columns:
           "#6C5B7B": "Morning gloom"
           "#355C7D": "Midnight rain"
 
+      buttons:
+        label: Buttons
+        type: headline
+
+      buttons1:
+        label: Links
+        type: buttons
+        width: 1/2
+        buttons:
+          - text: External
+            icon: chart
+            link: https://example.com
+            target: _blank
+          - text: "With template: {{ page.title }}"
+            icon: cart
+            link: http://example.com
+          - text: Posts
+            icon: chat
+            link: pages/posts
+
+
+      buttons2:
+        label: Themed Buttons, Dialogs, Drawers, Badges
+        type: buttons
+        width: 1/2
+        buttons:
+          - text: Report a problem
+            icon: alert
+            theme: negative
+            link: https://support.example.com
+          - text: Rename this page (dialog)
+            icon: title
+            dialog: "{{ page.panel.path }}/changeTitle"
+          - text: Todo (drawer)
+            icon: clock
+            drawer: "todos/update"
+          - text: With badge
+            icon: calendar
+            link: https://example.com
+            badge:
+              text: 97
+              theme: positive
 
