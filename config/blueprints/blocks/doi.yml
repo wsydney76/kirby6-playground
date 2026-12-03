@@ -1,0 +1,10 @@
+name:
+  en: DOI name
+  de: DOI Name
+icon: credit-card
+wysiwyg: true
+
+fields:
+  doi:
+    type: doi
+    label: DOI name
