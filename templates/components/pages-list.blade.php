@@ -1,7 +1,7 @@
 @props(['items', 'heading' => null])
 
 @if($items)
-    <section class="mt-8 prose prose-slate">
+    <section {{ $attributes->class(['mt-8 prose prose-slate']) }}>
         @if($heading !== null)
             <h2>{{ $heading }}</h2>
         @endif

@@ -10,7 +10,7 @@
         $tag = in_array($tag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'], true) ? $tag : 'div';
     @endphp
 
-    <div class="relative full-width">
+    <div {{ $attributes->class(['relative full-width']) }}>
         <x-img :image="$image" :transform="option('custom.transforms.fullwidthImage')" />
 
         @if($block->caption()->isNotEmpty())

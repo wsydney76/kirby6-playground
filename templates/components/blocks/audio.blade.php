@@ -7,7 +7,7 @@
 @endphp
 
 @if($file)
-    <div class="not-prose my-8 flex bg-slate-950 text-white">
+    <div {{ $attributes->class(['not-prose my-8 flex bg-slate-950 text-white']) }}>
         @if($poster)
             <figure class="shrink-0">
                 <x-img :image="$poster" :transform="['width' => 200, 'height' => 250]"

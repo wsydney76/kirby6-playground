@@ -4,4 +4,4 @@
     $block = $data['block'];
 @endphp
 
-<x-blocks.quote :data="$data" />
+<x-blocks.quote :data="$data" :attributes="$attributes" />

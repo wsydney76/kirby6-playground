@@ -4,4 +4,4 @@
     $block = $data['block'];
 @endphp
 
-<pre><code>{{ $block->code() }}</code></pre>
+<pre {{ $attributes }}><code>{{ $block->code() }}</code></pre>

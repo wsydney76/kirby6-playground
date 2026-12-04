@@ -5,7 +5,7 @@
     $image = $author?->avatar();
 @endphp
 
-<x-box>
+<x-box :attributes="$attributes">
     <section class="flex space-x-4 rtl:space-x-reverse items-center">
         @if($image)
             <x-img :image="$image" :transform="['width' => 40, 'height' => 40]" class="rounded-full" />

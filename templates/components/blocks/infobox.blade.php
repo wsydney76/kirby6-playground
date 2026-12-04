@@ -12,7 +12,7 @@
 @endphp
 
 @if($block->text()->isNotEmpty())
-    <div class="not-prose">
+    <div {{ $attributes->class(['not-prose']) }}>
         <div class="flex items-center space-x-4 my-8 px-4 py-2 rounded-sm border {{ $classes }}">
             <div class="shrink-0">
                 <x-dynamic-component :component="'icons.' . $icon" />

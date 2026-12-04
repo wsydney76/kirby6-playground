@@ -13,5 +13,5 @@
            :transform="option('custom.transforms.layoutImage')"
            :srcset="option('custom.srcsets.layoutImage')"
            :sizes="'(max-width: 1024px) 100vw, ' . $columnWidth . 'px'"
-           class="object-cover object-center w-full h-full" />
+           :attributes="$attributes->class(['object-cover object-center w-full h-full'])" />
 @endif

@@ -4,4 +4,4 @@
     $block = $data['block'];
 @endphp
 
-<x-contact :contact="$block->contact()->toObject()" />
+<x-contact :contact="$block->contact()->toObject()" :attributes="$attributes" />

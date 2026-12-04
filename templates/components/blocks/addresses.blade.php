@@ -4,7 +4,7 @@
     $block = $data['block'];
 @endphp
 
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<div {{ $attributes->class(['grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8']) }}>
     @foreach($block->addresses()->toStructure() as $address)
         <div>
             <div class="font-bold text-xl">{{ $address->label() }}</div>

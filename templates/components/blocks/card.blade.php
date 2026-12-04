@@ -5,7 +5,7 @@
     $fallbackImage = site()->featuredImage()->toFile();
 @endphp
 
-<div class="not-prose">
+<div {{ $attributes->class(['not-prose']) }}>
     @if($block->cardType()->value() === 'page')
         @if($target = $block->page()->toPage())
             <x-card :url="$target->url()" :image="$target->featuredImage()->toFile() ?? $fallbackImage" :target-page="$target">

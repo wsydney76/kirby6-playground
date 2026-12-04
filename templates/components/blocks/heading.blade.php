@@ -7,4 +7,4 @@
     $id = \Kirby\Toolkit\Str::kebab($block->text()->toString());
 @endphp
 
-<{{ $level }} id="{{ $id }}">{!! $block->text() !!}</{{ $level }}>
+<{{ $level }} {{ $attributes->merge(['id' => $id]) }}>{!! $block->text() !!}</{{ $level }}>

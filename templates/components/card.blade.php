@@ -1,7 +1,7 @@
 @props(['url', 'image' => null, 'targetPage' => null])
 
-<a href="{{ $url }}"
-   class="group block border border-slate-300 bg-white hover:bg-slate-100 transition-colors shadow-md max-w-[400px]">
+<a {{ $attributes->class(['group block border border-slate-300 bg-white hover:bg-slate-100 transition-colors shadow-md max-w-[400px]'])
+                  ->merge(['href' => $url]) }}>
     @if($image)
         <figure class="overflow-hidden relative">
             <x-img :image="$image" :transform="option('custom.transforms.card')" class="group-hover:scale-105 transition" />

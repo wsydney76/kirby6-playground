@@ -21,7 +21,7 @@
     ];
 @endphp
 <!DOCTYPE html>
-<html lang="en" dir="ltr" style="overflow-y: scroll;">
+<html {{ $attributes->merge(['lang' => 'en', 'dir' => 'ltr', 'style' => 'overflow-y: scroll;']) }}>
 <x-head :title="$title" :site-title="$site->title()" />
 
 @isset($body)

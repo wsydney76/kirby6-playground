@@ -6,7 +6,7 @@
 @endphp
 
 @if($links->isNotEmpty())
-    <div class="my-8 not-prose space-y-4 md:flex md:flex-wrap md:space-x-4 md:space-y-0">
+    <div {{ $attributes->class(['my-8 not-prose space-y-4 md:flex md:flex-wrap md:space-x-4 md:space-y-0']) }}>
         @foreach($links as $link)
             <x-button :url="$link->link()->toUrl()"
                       :caption="$link->caption()"

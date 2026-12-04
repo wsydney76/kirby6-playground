@@ -5,7 +5,7 @@
         $fallbackImage = site()->featuredImage()->toFile();
     @endphp
 
-    <x-cards>
+    <x-cards :attributes="$attributes">
         @foreach($items as $item)
             @php
                 $blocks = $item->bodyContent()->toBlocks();
@@ -25,5 +25,5 @@
 
     <x-pagination :pagination="$pagination" />
 @else
-    <div>Nothing found.</div>
+    <div {{ $attributes }}>Nothing found.</div>
 @endif

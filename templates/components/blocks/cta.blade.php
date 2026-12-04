@@ -4,7 +4,7 @@
     $block = $data['block'];
 @endphp
 
-<div class="cta">
+<div {{ $attributes->class(['cta']) }}>
     @if($block->heading()->isNotEmpty())
         <h2>{{ $block->heading() }}</h2>
     @endif

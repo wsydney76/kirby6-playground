@@ -4,7 +4,7 @@
     $block = $data['block'];
 @endphp
 
-<div class="my-8 not-prose">
+<div {{ $attributes->class(['my-8 not-prose']) }}>
     @if($block->style()->value() === 'bordersTopBottom')
         <blockquote class="lg:-mx-24 border-t-2 border-b-2 border-slate-900 py-6 text-slate-900 text-center">
             <div class="text-2xl uppercase">

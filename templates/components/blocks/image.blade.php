@@ -8,7 +8,7 @@
     $wide = $block->wide()->isTrue();
 @endphp
 
-<figure @class(['lg:-mx-24' => $wide])>
+<figure {{ $attributes->class(['lg:-mx-24' => $wide]) }}>
     @if($external)
         <x-external-image :src="$block->src()->value()" :alt="$block->alt()->value()" :ratio="$ratio" />
     @elseif($image)

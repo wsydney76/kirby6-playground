@@ -9,7 +9,7 @@
     @php
         $columnWidth = $span / 12 * 1200;
     @endphp
-    <figure class="my-4 relative">
+    <figure {{ $attributes->class(['my-4 relative']) }}>
         <x-img :image="$image"
                :transform="option('custom.transforms.layoutImage')"
                :srcset="option('custom.srcsets.layoutImage')"

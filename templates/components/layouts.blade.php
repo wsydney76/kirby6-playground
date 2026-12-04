@@ -1,6 +1,6 @@
 @props(['layouts'])
 
-<div class="space-y-12">
+<div {{ $attributes->class(['space-y-12']) }}>
     @foreach($layouts as $layout)
         <section class="grid grid-cols-1 gap-8 lg:grid-cols-12 {{ $layout->attrs()->class() }}">
             @foreach($layout->columns() as $column)

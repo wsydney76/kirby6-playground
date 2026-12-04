@@ -15,4 +15,4 @@
     $srcset = ["{$width}w" => $transform, "{$smallWidth}w" => $smallTransform];
 @endphp
 
-<x-img :image="$image" :transform="$transform" :srcset="$srcset" />
+<x-img :image="$image" :transform="$transform" :srcset="$srcset" :attributes="$attributes" />

@@ -1,6 +1,6 @@
 @props(['prev' => null, 'next' => null])
 
-<nav class="mt-24 flex justify-between space-x-4 rtl:space-x-reverse">
+<nav {{ $attributes->class(['mt-24 flex justify-between space-x-4 rtl:space-x-reverse']) }}>
     <div>
         @if($next)
             &lt; <a href="{{ $next->url() }}">{{ \Kirby\Toolkit\Str::short($next->title()->value(), 35, '…') }}</a>

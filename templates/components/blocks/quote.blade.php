@@ -4,7 +4,7 @@
     $block = $data['block'];
 @endphp
 
-<blockquote class="border-l-4 border-slate-400 px-8 py-2">
+<blockquote {{ $attributes->class(['border-l-4 border-slate-400 px-8 py-2']) }}>
     <div class="font-semibold font-serif text-lg text-slate-600">
         “{!! nl2br(e($block->text())) !!}”
     </div>

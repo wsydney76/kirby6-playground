@@ -19,18 +19,19 @@
     ];
     $layouts = $block->layout()->toLayouts();
     $widthClass = $classes[$width] ?? '';
+    $backgroundStyle = $bgcolor ? 'background-color: ' . $bgcolor . ';' : null;
 @endphp
 
 @if($bgcolorwidth === 'default' && ($bgcolor || $widthClass))
-    <div class="{{ $widthClass }} {{ $bgcolor ? 'p-8' : 'my-8' }}" @if($bgcolor) style="background-color: {{ $bgcolor }}" @endif>
+    <div {{ $attributes->class([$widthClass, $bgcolor ? 'p-8' : 'my-8'])->merge(['style' => $backgroundStyle]) }}>
         <x-layouts :layouts="$layouts" />
     </div>
 @elseif($width === 'full')
-    <div class="full-width {{ $bgcolor ? 'p-8' : 'px-8 my-8' }}" @if($bgcolor) style="background-color: {{ $bgcolor }}" @endif>
+    <div {{ $attributes->class(['full-width', $bgcolor ? 'p-8' : 'px-8 my-8'])->merge(['style' => $backgroundStyle]) }}>
         <x-layouts :layouts="$layouts" />
     </div>
 @elseif($bgcolorwidth === 'full' && $bgcolor)
-    <div class="full-width p-8" style="background-color: {{ $bgcolor }}">
+    <div {{ $attributes->class(['full-width p-8'])->merge(['style' => $backgroundStyle]) }}>
         <div class="max-w-(--breakpoint-md) mx-auto">
             <div class="{{ $widthClass }}">
                 <x-layouts :layouts="$layouts" />
@@ -38,7 +39,7 @@
         </div>
     </div>
 @else
-    <div class="my-8">
+    <div {{ $attributes->class(['my-8']) }}>
         <x-layouts :layouts="$layouts" />
     </div>
 @endif

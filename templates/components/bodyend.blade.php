@@ -1,4 +1,4 @@
-<script>
+<script {{ $attributes }}>
     document.addEventListener('play', function(e) {
         var allAudios = document.getElementsByTagName('audio');
         for(var i = 0; i < allAudios.length; i++) {

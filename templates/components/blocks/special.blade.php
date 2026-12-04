@@ -6,5 +6,5 @@
 @endphp
 
 @if(\Illuminate\Support\Facades\View::exists('components.' . $component))
-    <x-dynamic-component :component="$component" :blocks="$data['blocks']" />
+    <x-dynamic-component :component="$component" :blocks="$data['blocks']" :attributes="$attributes" />
 @endif

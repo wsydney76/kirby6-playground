@@ -3,7 +3,7 @@
 @if($addresses)
     <h2 class="mt-8 font-semibold text-2xl">Addresses</h2>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div {{ $attributes->class(['grid grid-cols-1 lg:grid-cols-3 gap-8']) }}>
         @foreach($addresses as $address)
             <div>
                 <x-box>
