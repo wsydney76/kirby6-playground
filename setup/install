@@ -9,7 +9,7 @@ fi
 echo Installing project $1...
 
 ddev config --project-name=$1
-ddev start &&
+# ddev start &&
 ddev composer install --no-dev &&
 echo Installing npm dependencies...
 ddev exec npm install &&
