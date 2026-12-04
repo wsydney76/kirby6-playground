@@ -8,7 +8,7 @@
             <span>&larr;</span>
         @endif
 
-        <div>{{ t('Page', 'Page') }} {{ $pagination->page() }} {{ t('of', 'of') }} {{ $pagination->pages() }}</div>
+        <div>Page {{ $pagination->page() }} of {{ $pagination->pages() }}</div>
 
         @if($pagination->hasNextPage())
             <a href="{{ $pagination->nextPageUrl() }}">&rarr;</a>

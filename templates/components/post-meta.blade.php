@@ -12,12 +12,12 @@
         @endif
 
         <div>
-            {{ t('Published on', 'Published on') }}
+            Published on
             @if($post->date()->isNotEmpty())
                 {{ $post->date()->toDate(site()->shortDateFormat()->or('d.m.Y')->value()) }}
             @endif
             @if($author)
-                {{ t('by', 'by') }} {{ $author->nameOrEmail() }}
+                by {{ $author->nameOrEmail() }}
             @endif
         </div>
     </section>

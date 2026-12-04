@@ -19,7 +19,7 @@
         <figcaption class="flex justify-between">
             <div>{{ $block->caption() }}</div>
             @if($image?->copyright()->isNotEmpty())
-                <div class="text-sm text-slate-500">({{ t('Photo', 'Photo') }}: {{ $image->copyright() }})</div>
+                <div class="text-sm text-slate-500">(Photo: {{ $image->copyright() }})</div>
             @endif
         </figcaption>
     @endif

@@ -5,7 +5,7 @@
 @endphp
 
 <nav class="bg-white p-4 border border-slate-300 shadow-md not-prose rounded-sm">
-    <div class="font-semibold text-xl">{{ t('Table of Contents', 'Table of Contents') }}</div>
+    <div class="font-semibold text-xl">Table of Contents</div>
     <ul class="mt-4 text-base space-y-1">
         @foreach($blocks as $headingBlock)
             @continue($headingBlock->type() !== 'heading')

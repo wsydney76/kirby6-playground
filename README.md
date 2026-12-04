@@ -12,8 +12,9 @@ Extended version of the Kirby 4 Tutorial.
 * Added Kitchen Sink page type that demonstrates usage of all (?) built-in field types.
 * Added Kirby CLI and kirbyup packages.
 * Updated to Kirby 6.0
-* Dropped multi-language support for now, some translations are still there, but not used.
+* Dropped multi-language support.
 * Converted to Blade templates.
+* Added KIRBY_CONTENT_SALT and KIRBY_COOKIE_KEY random strings to .env. Update them to your own values for security.
 
 Thanks to the girls!
 
@@ -61,7 +62,11 @@ Untested...
 
 ## Environment Variables
 
-Just one in `.env` for now:
+Set `KIRBY_CONTENT_SALT` and `KIRBY_COOKIE_KEY` in `.env`. Run the command below once for each key and use a different output for each. Kirby uses the salt for preview and media URLs and the cookie key to sign cookies.
+
+```sh
+php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
+```
 
 `ENVIRONMENT=dev` 
 

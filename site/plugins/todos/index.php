@@ -1,7 +1,8 @@
 <?php
+// Dummy plugin to demonstrate button field with drawer action in kitchensink.
 
 Kirby::plugin(
-    name: 'yourname/todos',
+    name: 'wsydney76/todos',
     extends: [
         'areas' => [
             'todos' => fn() => [

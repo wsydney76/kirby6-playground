@@ -15,7 +15,7 @@
 
             @if($address->contact()->isNotEmpty())
                 <div class="mt-4">
-                    <x-contact :heading="t('Contact', 'Contact')" :contact="$address->contact()->toObject()" />
+                    <x-contact heading="Contact" :contact="$address->contact()->toObject()" />
                 </div>
             @endif
         </div>

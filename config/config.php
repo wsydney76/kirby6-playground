@@ -1,20 +1,21 @@
 <?php
 
-/**
- * The config file is optional. It accepts a return array with config options
- * Note: Never include more than one return statement, all options go within this single return array
- * In this example, we set debugging to true, so that errors are displayed onscreen.
- * This setting must be set to false in production.
- * All config options: https://getkirby.com/docs/reference/system/options
- */
-
-use site\twigextensions\SiteExtension;
 
 // Environment as set in .env file
 $isDev = $_SERVER['ENVIRONMENT'] === 'dev';
 $isProd = $_SERVER['ENVIRONMENT'] === 'production';
 
+$contentSalt = $_SERVER['KIRBY_CONTENT_SALT'] ?? '';
+$cookieKey = $_SERVER['KIRBY_COOKIE_KEY'] ?? '';
+
+if ($contentSalt === '' || $cookieKey === '') {
+    throw new RuntimeException('Set KIRBY_CONTENT_SALT and KIRBY_COOKIE_KEY in .env.');
+}
+
 return [
+    'content.salt' => $contentSalt,
+    'cookie.key' => $cookieKey,
+
     // Enable debug mode in dev environment
     'debug' => $isDev,
 
@@ -30,8 +31,8 @@ return [
 
 
     // Enable multi-language support
-    'languages' => true,
-    'languages.detect' => true,
+    // 'languages' => true,
+    // 'languages.detect' => true,
 
     // Enable panel css customization
     'panel.css' => [
@@ -43,17 +44,6 @@ return [
     'thumbs' => [
         'format' => 'webp',
     ],
-
-
-
-    // Enable custom twig extension
-    'wearejust.twig.env.extensions' => [
-        'site' => SiteExtension::class
-    ],
-
-    // Enable twig cache in production
-    // Note: This requires that the storage/cache/twig folder has to be deleted after every template change!
-    'wearejust.twig.cache' => $isProd,
 
     // pull in custom config
     'custom' => require __DIR__ . '/custom.php',

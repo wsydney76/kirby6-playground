@@ -25,5 +25,5 @@
 
     <x-pagination :pagination="$pagination" />
 @else
-    <div>{{ t('Nothing found.', 'Nothing found.') }}</div>
+    <div>Nothing found.</div>
 @endif

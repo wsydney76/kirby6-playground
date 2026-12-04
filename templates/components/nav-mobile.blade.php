@@ -9,12 +9,12 @@
     @endforeach
 
     <li>
-        <a class="cursor-pointer absolute top-0 right-5 bg-slate-500" aria-label="{{ t('Close', 'Close') }}" href="#">
+        <a class="cursor-pointer absolute top-0 right-5 bg-slate-500" aria-label="Close" href="#">
             <x-icons.close />
         </a>
     </li>
 </ul>
 
-<a class="md:hidden cursor-pointer absolute top-5 right-5" aria-label="{{ t('Open', 'Open') }}" href="#mobile-navbar">
+<a class="md:hidden cursor-pointer absolute top-5 right-5" aria-label="Open" href="#mobile-navbar">
     <x-icons.menu />
 </a>

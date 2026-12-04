@@ -1,7 +1,7 @@
 @props(['addresses'])
 
 @if($addresses)
-    <h2 class="mt-8 font-semibold text-2xl">{{ t('Addresses', 'Addresses') }}</h2>
+    <h2 class="mt-8 font-semibold text-2xl">Addresses</h2>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         @foreach($addresses as $address)
@@ -17,7 +17,7 @@
                     <div>{{ $address->country() }}</div>
 
                     <div>
-                        <x-contact :contact="$address->contact()->toObject()" :heading="t('Contact', 'Contact')" />
+                        <x-contact :contact="$address->contact()->toObject()" heading="Contact" />
                     </div>
                 </x-box>
             </div>

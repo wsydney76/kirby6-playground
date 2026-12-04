@@ -13,7 +13,7 @@
 @php
     $site ??= site();
     $pages ??= $site->children();
-    $title ??= $page?->title() ?? t('Untitled', 'Untitled');
+    $title ??= $page?->title() ?? 'Untitled';
     $featuredImage ??= $page?->featuredImage()->toFile() ?? $site->featuredImage()->toFile();
     $widthClasses = [
         'md' => 'max-w-(--breakpoint-md) mx-auto',
@@ -31,7 +31,7 @@
     @isset($header)
         {{ $header }}
     @else
-        <a href="#content" class="sr-only focus:not-sr-only">{{ t('Jump to content', 'Jump to content') }}</a>
+        <a href="#content" class="sr-only focus:not-sr-only">Jump to content</a>
 
         <header class="mb-8 max-w-(--breakpoint-xl) mx-auto">
             <x-nav :site="$site" :nav-pages="$pages->listed()" />

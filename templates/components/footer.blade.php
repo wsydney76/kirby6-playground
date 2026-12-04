@@ -4,7 +4,7 @@
     <div>&copy; {{ date('Y') }} {{ $site->copyright() }}</div>
     @if($page)
         <div>
-            <a class="text-sm text-slate-600" href="{{ $page->panel()->url() }}">{{ t('Edit', 'Edit') }}</a>
+            <a class="text-sm text-slate-600" href="{{ $page->panel()->url() }}">Edit</a>
         </div>
     @endif
 </footer>
