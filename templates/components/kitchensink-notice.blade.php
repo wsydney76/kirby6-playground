@@ -1,0 +1,3 @@
+<article class="max-w-xl mx-auto space-y-12">
+    Kitchen Sinks are only available for the demonstration of the backend.
+</article>

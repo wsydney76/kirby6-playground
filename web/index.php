@@ -1,7 +1,7 @@
 <?php
 
 use Kirby\Cms\App as Kirby;
-
+define('KIRBY_HELPER_E', false);
 require '../vendor/autoload.php';
 
 require '../boostrap.php';

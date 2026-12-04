@@ -56,7 +56,7 @@ return [
     'wearejust.twig.cache' => $isProd,
 
     // pull in custom config
-    'custom' => require __DIR__ . '/custom.php'
+    'custom' => require __DIR__ . '/custom.php',
 
 ];
 

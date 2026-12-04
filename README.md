@@ -1,4 +1,4 @@
-# Kirby 5 - Playground
+# Kirby 6 - Playground
 
 Extended version of the Kirby 4 Tutorial.
 
@@ -11,8 +11,9 @@ Extended version of the Kirby 4 Tutorial.
 * More example pages.
 * Added Kitchen Sink page type that demonstrates usage of all (?) built-in field types.
 * Added Kirby CLI and kirbyup packages.
-* Updated to Kirby 5.0
+* Updated to Kirby 6.0
 * Dropped multi-language support for now, some translations are still there, but not used.
+* Converted to Blade templates.
 
 Thanks to the girls!
 
