@@ -1,7 +1,7 @@
 {
-  "name": "kirby5-playground",
-  "version": "3.0.0",
-  "description": "Kirby 5 Playground",
+  "name": "kirby6-playground",
+  "version": "4.0.0",
+  "description": "Kirby 6 Playground",
   "type": "module",
   "main": "index.js",
   "scripts": {

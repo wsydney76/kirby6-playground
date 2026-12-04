@@ -15,6 +15,15 @@ Extended version of the Kirby 4 Tutorial.
 * Dropped multi-language support.
 * Converted to Blade templates.
 * Added KIRBY_CONTENT_SALT and KIRBY_COOKIE_KEY random strings to .env. Update them to your own values for security.
+* Dropped installation script.
+
+## DDEV Installation
+
+* `git clone https://github.com/wsydney76/kirby6-playground projectname && cd projectname`
+* `ddev config --project-name=projectname`
+* `ddev composer install`
+* `ddev npm install && ddev npm run build`
+
 
 Thanks to the girls!
 
