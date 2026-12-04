@@ -1,3 +1,5 @@
+@props(['page', 'topics'])
+
 <x-app :page="$page">
     <x-page-blocks :page="$page" />
 

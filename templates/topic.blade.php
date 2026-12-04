@@ -1,3 +1,5 @@
+@props(['page', 'posts', 'pagination', 'latestPost'])
+
 <x-app :page="$page"
        main-width="xl"
        :featured-image="$latestPost?->featuredImage()->toFile()"

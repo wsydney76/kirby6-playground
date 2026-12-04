@@ -1,3 +1,5 @@
+@props(['page', 'searchQuery', 'posts'])
+
 <x-app :page="$page" main-width="xl">
     <x-slot:featured></x-slot:featured>
 

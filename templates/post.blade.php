@@ -1,3 +1,5 @@
+@props(['page'])
+
 <x-app :page="$page" :page-nav="true" :prev="$page->prevListed()" :next="$page->nextListed()">
     <x-post-meta :post="$page" />
     <x-page-blocks :page="$page" />
