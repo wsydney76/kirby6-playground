@@ -1,6 +1,6 @@
 @props(['image'])
 
-<figure class="my-8 relative">
+<figure {{ $attributes->class(['my-8 relative']) }}>
     <x-img :image="$image"
            :transform="option('custom.transforms.featuredImage')"
            :srcset="option('custom.srcsets.featuredImage')"

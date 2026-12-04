@@ -1,4 +1,8 @@
-@props(['page', 'searchQuery', 'posts'])
+@php
+    /** @var \Kirby\Cms\Page $page */
+    /** @var string|null $searchQuery */
+    /** @var \Illuminate\Support\Collection<array-key, \Kirby\Cms\Page> $posts */
+@endphp
 
 <x-app :page="$page" main-width="xl">
     <x-slot:featured></x-slot:featured>

@@ -1,4 +1,9 @@
-@props(['page', 'posts', 'pagination', 'latestPost'])
+@php
+    /** @var \Kirby\Cms\Page $page */
+    /** @var \Illuminate\Support\Collection<array-key, \Kirby\Cms\Page> $posts */
+    /** @var \Kirby\Toolkit\Pagination|null $pagination */
+    /** @var \Kirby\Cms\Page|null $latestPost */
+@endphp
 
 <x-app :page="$page"
        main-width="xl"

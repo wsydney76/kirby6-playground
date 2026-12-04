@@ -5,7 +5,7 @@
         $image = $contact->photo()->toFile();
     @endphp
 
-    <section class="not-prose space-y-2">
+    <section {{ $attributes->class(['not-prose space-y-2']) }}>
         @if($heading !== null)
             <h3 class="font-semibold text-xl mt-4 mb-2">{{ $heading }}</h3>
         @endif
