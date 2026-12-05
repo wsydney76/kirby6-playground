@@ -26,7 +26,7 @@
                     @endif
                 >{{ $block->subtitle()->esc() }}</h3>
 
-                <div class="mt-4 text-sm">{{ markdown($block->description()->esc()) }}</div>
+                <div class="mt-4 text-sm">{!!   markdown($block->description()) !!}</div>
 
                 <audio class="mt-8 h-8" @if($block->controls()->isTrue()) controls
                        @endif @if($block->autoplay()->isTrue()) autoplay @endif>
