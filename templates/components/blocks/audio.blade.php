@@ -7,7 +7,7 @@
 @endphp
 
 @if($file)
-    <div {{ $attributes->class(['not-prose my-8 flex bg-slate-950 text-white']) }}
+    <div {{ $attributes->class(['not-prose my-8 flex bg-slate-950 rounded-md overflow-hidden text-white']) }}
     @if($block->backgroundcolor()) style="background-color: {{ $block->backgroundcolor() }}" @endif
     >
         @if($poster)
@@ -37,7 +37,7 @@
         </div>
     </div>
 @endif
-
+<div class="rounded-md"></div>
 @pushOnce('scripts')
 <script>
     document.addEventListener('play', function(e) {

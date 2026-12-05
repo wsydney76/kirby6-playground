@@ -108,6 +108,8 @@ export default {
     display: flex;
     background: #020617;
     color: white;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .k-block-type-audio-poster {
