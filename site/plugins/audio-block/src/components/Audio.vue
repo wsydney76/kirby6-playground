@@ -27,6 +27,7 @@
                     :inline="true"
                     :marks="false"
                     :placeholder="field('subtitle').placeholder"
+                    :style="{ color: content.backgroundcolor ? `oklch(from ${content.backgroundcolor} calc(l + 0.75) c h)` : null }"
                     :value="content.subtitle"
                     class="k-block-type-audio-subtitle"
                     @input="update({ subtitle: $event })"></k-writer-input>
