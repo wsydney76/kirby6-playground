@@ -48,3 +48,4 @@ tabs:
       backgroundColor:
         type: color
         width: 1/2
+        help: Select a dark background color, high contrast is needed for the text to be readable.
