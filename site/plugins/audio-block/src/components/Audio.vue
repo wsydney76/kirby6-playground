@@ -6,7 +6,7 @@
         @open="open"
         @update="update"
     >
-        <div class="k-block-type-audio-wrapper">
+        <div class="k-block-type-audio-wrapper" :style="{ backgroundColor: content.backgroundcolor }">
             <div class="k-block-type-audio-poster">
                 <k-image-frame
                     v-if="poster"

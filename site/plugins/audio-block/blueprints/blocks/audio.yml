@@ -45,3 +45,6 @@ tabs:
         text: autoplay
         width: 1/2
         default: false
+      backgroundColor:
+        type: color
+        width: 1/2

@@ -7,19 +7,29 @@
 @endphp
 
 @if($file)
-    <div {{ $attributes->class(['not-prose my-8 flex bg-slate-950 text-white']) }}>
+    <div {{ $attributes->class(['not-prose my-8 flex bg-slate-950 text-white']) }}
+    @if($block->backgroundcolor()) style="background-color: {{ $block->backgroundcolor() }}" @endif
+    >
         @if($poster)
             <figure class="shrink-0">
                 <x-img :image="$poster" :transform="['width' => 200, 'height' => 250]"
-                       class="object-cover object-center w-full h-full" />
+                       class="object-cover object-center w-full h-full"/>
             </figure>
         @endif
         <div class="px-8 py-4 flex items-center">
             <div>
                 <h2 class="text-2xl font-semibold">{{ $block->title() }}</h2>
-                <h3 class="mt-2 text-2xl text-slate-300">{{ $block->subtitle() }}</h3>
-                <div class="mt-4 text-sm">{!! nl2br(e($block->description())) !!}</div>
-                <audio class="mt-8 h-8" @if($block->controls()->isTrue()) controls @endif @if($block->autoplay()->isTrue()) autoplay @endif>
+
+                <h3 class="mt-2 text-2xl text-slate-300"
+                    @if($block->backgroundcolor())
+                        style="color: oklch(from {{ $block->backgroundcolor() }} calc(1 + 0.3) c h);"
+                    @endif
+                >{{ $block->subtitle() }}</h3>
+
+                <div class="mt-4 text-sm">{{ $block->description() }}</div>
+
+                <audio class="mt-8 h-8" @if($block->controls()->isTrue()) controls
+                       @endif @if($block->autoplay()->isTrue()) autoplay @endif>
                     <source src="{{ $file->url() }}" type="{{ $file->mime() }}">
                     Your browser does not support the <code>audio</code> element.
                 </audio>

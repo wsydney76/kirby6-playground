@@ -21,12 +21,13 @@ Bodycontent:
             "source": [
                 "file://AZWwOcmnhWttbsGb"
             ],
-            "audiotitle": "Taubenvergiften im Park",
+            "title": "Georg Kreisler: Im Park",
             "subtitle": "Die alten, bösen Lieder",
             "description": "Schatz, das Wetter ist wunderschön<br>Da leid ich's net länger zuhaus...",
             "controls": "true",
             "autoplay": "true",
-            "title": "Georg Kreisler: Im Park"
+            "backgroundcolor": "#380505",
+            "audiotitle": "Taubenvergiften im Park"
         },
         "id": "c5266673-2bea-4fae-a96e-d6d5cd3a0f7f",
         "isHidden": false,
@@ -40,12 +41,13 @@ Bodycontent:
             "source": [
                 "file://FnUUSahupb9xGzel"
             ],
-            "audiotitle": "Ich bin doch zu schade...",
+            "title": "Ute Lemper: Ich weiß nicht, zu wem ich gehöre",
             "subtitle": "Berlin Cabaret Songs",
             "description": "ich bin doch zu schade für einen allein...",
             "controls": "true",
             "autoplay": "false",
-            "title": "Ute Lemper: Ich weiß nicht, zu wem ich gehöre"
+            "backgroundcolor": "#0a1647",
+            "audiotitle": "Ich bin doch zu schade..."
         },
         "id": "e5b12542-67c7-462a-83d6-2bab455785ee",
         "isHidden": false,
@@ -72,7 +74,7 @@ Bodycontent:
 
 ----
 
-Featuredimage: - file://7YhHWnFmG6QTQPEc
+Featuredimage: - 'file://7YhHWnFmG6QTQPEc'
 
 ----
 
@@ -80,7 +82,7 @@ Subheading: Some favorte songs
 
 ----
 
-Author: - user://3f6MDCar
+Author: - 'user://3f6MDCar'
 
 ----
 
