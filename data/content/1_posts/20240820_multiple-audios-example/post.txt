@@ -26,7 +26,7 @@ Bodycontent:
             "description": "Schatz, das Wetter ist wunderschön<br>Da leid ich's net länger zuhaus...",
             "controls": "true",
             "autoplay": "true",
-            "backgroundcolor": "#380505",
+            "backgroundcolor": "#661b1b",
             "audiotitle": "Taubenvergiften im Park"
         },
         "id": "c5266673-2bea-4fae-a96e-d6d5cd3a0f7f",

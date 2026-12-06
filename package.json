@@ -6,10 +6,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "npx @tailwindcss/cli -i ./resources/css/tailwind.css -o ./web/assets/css/styles.css --watch",
-    "build": "npx @tailwindcss/cli -i ./resources/css/tailwind.css -o ./web/assets/css/styles.css --minify",
-    "audioup-dev": "kirbyup site/plugins/audio-block/src/index.js --out-dir site/plugins/audio-block --watch",
-    "audioup-serve": "kirbyup serve site/plugins/audio-block/src/index.js --out-dir site/plugins/audio-block",
-    "audioup-build": "kirbyup site/plugins/audio-block/src/index.js --out-dir site/plugins/audio-block"
+    "build": "npx @tailwindcss/cli -i ./resources/css/tailwind.css -o ./web/assets/css/styles.css --minify"
   },
   "repository": {
     "type": "git",

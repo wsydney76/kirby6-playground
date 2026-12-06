@@ -36,6 +36,14 @@ Added shell script for Kirby CLI.
 
 Thanks to the girls!
 
+## Kirbyup
+
+* Enabled HMR for development of the Audio block plugin. See `site/plugins/audio-block/kirbyup.config.mjs` for details on CORS configuration in a DDEV project.
+
+You may need to change that for a different setup.
+
+Dropped global npm run commands in `package.json` for the Audio block plugin. Use `cd site/plugins/audio-block && ddev npm run dev` instead.
+
 # Kirby 4 - Tutorial
 
 This is a port of our [Craft 4 Tutorial](https://github.com/wsydney76/craft4-tutorial) for Kirby CMS.
