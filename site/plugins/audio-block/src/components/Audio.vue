@@ -62,13 +62,13 @@
                     :disabled="disabled || field(name).disabled"
                     @input="update({ [name]: $event })"></k-filepicker-field>
 
-                <k-colorpicker-input
+                <k-color-field
                     :value="content.backgroundcolor"
                     :label="field('backgroundcolor').label"
                     :placeholder="field('backgroundcolor').placeholder"
                     :disabled="disabled"
                     :alpha="false"
-                    @input="update({ backgroundcolor: $event })"></k-colorpicker-input>
+                    @input="update({ backgroundcolor: $event })"></k-color-field>
             </div>
         </details>
     </div>

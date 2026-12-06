@@ -10,14 +10,12 @@ tabs:
         query: page.images.template('poster')
         uploads: poster
         multiple: false
-        layout: cardlets
         width: 1/2
       source:
         type: filepicker
         query: page.audio.template('audio')
         uploads: audio
         multiple: false
-        layout: cardlets
         width: 1/2
       title:
         label: Title
