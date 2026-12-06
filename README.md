@@ -16,6 +16,7 @@ Extended version of the Kirby 4 Tutorial.
 * Converted to Blade templates.
 * Added KIRBY_CONTENT_SALT and KIRBY_COOKIE_KEY random strings to .env. Update them to your own values for security.
 * Dropped installation script.
+* Added frontend demo pages for kitchensinks.
 
 ## DDEV Installation
 
