@@ -18,6 +18,8 @@ Extended version of the Kirby 4 Tutorial.
 * Dropped installation script.
 * Added frontend demo pages for kitchensinks.
 
+Thanks to the girls!
+
 ## DDEV Installation
 
 * `git clone https://github.com/wsydney76/kirby6-playground projectname && cd projectname`
@@ -35,7 +37,7 @@ Added shell script for Kirby CLI.
 * Run `./kirbycli` to see available commands.
 * Run `./kirbycli help` to see available commands with descriptions.
 
-Thanks to the girls!
+
 
 ## Kirbyup
 

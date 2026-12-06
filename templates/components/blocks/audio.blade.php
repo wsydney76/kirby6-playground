@@ -37,7 +37,7 @@
         </div>
     </div>
 @endif
-<div class="rounded-md"></div>
+
 @pushOnce('scripts')
 <script>
     document.addEventListener('play', function(e) {
