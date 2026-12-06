@@ -23,7 +23,7 @@ Bodycontent:
             ],
             "title": "Georg Kreisler: Im Park",
             "subtitle": "Die alten, bösen Lieder",
-            "description": "Schatz, das Wetter ist wunderschön<br>Da leid ich's net länger zuhaus...",
+            "description": "Schatz, das Wetter ist wunderschön\nDa leid ich's net länger zuhaus...",
             "controls": "true",
             "autoplay": "true",
             "backgroundcolor": "#661b1b",

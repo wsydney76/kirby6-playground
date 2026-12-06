@@ -48,4 +48,5 @@ tabs:
       backgroundColor:
         type: color
         width: 1/2
+        placeholder: Hex color
         help: Select a dark background color, high contrast is needed for the text to be readable.

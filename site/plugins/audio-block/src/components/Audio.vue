@@ -4,7 +4,7 @@
             @open="open"
             @update="update"
         >
-            <div class="k-block-type-audio-wrapper" :style="{ backgroundColor: content.backgroundcolor }">
+            <div class="k-block-type-audio-wrapper" :style="wrapperStyle">
                 <div class="k-block-type-audio-poster">
                     <k-image-frame
                         v-if="poster"
@@ -13,34 +13,32 @@
                     ></k-image-frame>
                 </div>
                 <div @dblclick.stop>
-                    <k-writer-input
-                        :inline="true"
-                        :marks="false"
+                    <k-text-input
+                        :aria-label="field('title').label"
                         :placeholder="field('title').placeholder"
                         :value="content.title"
                         class="k-block-type-audio-title"
-                        @input="update({ title: $event })"></k-writer-input>
+                        @input="update({ title: $event })"></k-text-input>
 
-                    <k-writer-input
-                        :inline="true"
-                        :marks="false"
+                    <k-text-input
+                        :aria-label="field('subtitle').label"
                         :placeholder="field('subtitle').placeholder"
-                        :style="{ color: content.backgroundcolor ? `oklch(from ${content.backgroundcolor} calc(l + 0.75) c h)` : null }"
+                        :style="subtitleStyle"
                         :value="content.subtitle"
                         class="k-block-type-audio-subtitle"
-                        @input="update({ subtitle: $event })"></k-writer-input>
+                        @input="update({ subtitle: $event })"></k-text-input>
 
-                    <k-writer-input
-                        :inline="true"
-                        :marks="false"
+                    <k-textarea-input
+                        :buttons="false"
                         :placeholder="field('description').placeholder"
                         :value="content.description"
                         class="k-block-type-audio-description"
-                        @input="update({ description: $event })"></k-writer-input>
+                        @input="update({ description: $event })"></k-textarea-input>
 
                     <audio
                         v-if="audioFile"
                         :key="audioFile.url"
+                        aria-label="Audio player"
                         class="k-block-type-audio-element"
                         controls
                     >
@@ -59,14 +57,12 @@
                     v-bind="field(name)"
                     :name="name"
                     :value="content[name] ?? []"
-                    :disabled="disabled || field(name).disabled"
                     @input="update({ [name]: $event })"></k-filepicker-field>
 
                 <k-color-field
                     :value="content.backgroundcolor"
                     :label="field('backgroundcolor').label"
                     :placeholder="field('backgroundcolor').placeholder"
-                    :disabled="disabled"
                     :alpha="false"
                     @input="update({ backgroundcolor: $event })"></k-color-field>
             </div>
@@ -89,6 +85,18 @@ export default {
 
         source() {
             return this.content.source?.[0] ?? null;
+        },
+
+        subtitleStyle() {
+            const backgroundColor = this.content.backgroundcolor;
+
+            return {
+                color: backgroundColor ? `oklch(from ${backgroundColor} calc(l + 0.75) c h)` : null
+            };
+        },
+
+        wrapperStyle() {
+            return { backgroundColor: this.content.backgroundcolor };
         }
     },
 
@@ -201,5 +209,9 @@ export default {
     margin-top: 2rem;
     margin-bottom: 1rem;
     height: 2rem;
+}
+
+textarea {
+    margin-left: 10px;
 }
 </style>
