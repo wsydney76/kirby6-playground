@@ -24,6 +24,15 @@ Extended version of the Kirby 4 Tutorial.
 * `ddev composer install`
 * `ddev npm install && ddev npm run build`
 
+## Kirby CLI
+
+Added shell script for Kirby CLI.
+
+> See caveat concerning `e()` in [Blade plugin](https://github.com/lukasleitsch/kirby-blade#installation).
+
+* Run `ug+x ./kirbycli` to make it executable.
+* Run `./kirbycli` to see available commands.
+* Run `./kirbycli help` to see available commands with descriptions.
 
 Thanks to the girls!
 

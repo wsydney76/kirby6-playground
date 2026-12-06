@@ -72,3 +72,4 @@ node_modules
 /_temp
 /kirby
 /data/accounts/.logins
+/config/.license
