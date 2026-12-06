@@ -1,56 +1,77 @@
 <template>
-    <k-block-figure
-        :is-empty="!audioFile"
-        empty-icon="audio-file"
-        empty-text="No file selected yet …"
-        @open="open"
-        @update="update"
-    >
-        <div class="k-block-type-audio-wrapper" :style="{ backgroundColor: content.backgroundcolor }">
-            <div class="k-block-type-audio-poster">
-                <k-image-frame
-                    v-if="poster"
-                    :file="poster"
-                    fit="cover"
-                ></k-image-frame>
+    <div>
+        <k-block-figure
+            @open="open"
+            @update="update"
+        >
+            <div class="k-block-type-audio-wrapper" :style="{ backgroundColor: content.backgroundcolor }">
+                <div class="k-block-type-audio-poster">
+                    <k-image-frame
+                        v-if="poster"
+                        :file="poster"
+                        fit="cover"
+                    ></k-image-frame>
+                </div>
+                <div @dblclick.stop>
+                    <k-writer-input
+                        :inline="true"
+                        :marks="false"
+                        :placeholder="field('title').placeholder"
+                        :value="content.title"
+                        class="k-block-type-audio-title"
+                        @input="update({ title: $event })"></k-writer-input>
+
+                    <k-writer-input
+                        :inline="true"
+                        :marks="false"
+                        :placeholder="field('subtitle').placeholder"
+                        :style="{ color: content.backgroundcolor ? `oklch(from ${content.backgroundcolor} calc(l + 0.75) c h)` : null }"
+                        :value="content.subtitle"
+                        class="k-block-type-audio-subtitle"
+                        @input="update({ subtitle: $event })"></k-writer-input>
+
+                    <k-writer-input
+                        :inline="true"
+                        :marks="false"
+                        :placeholder="field('description').placeholder"
+                        :value="content.description"
+                        class="k-block-type-audio-description"
+                        @input="update({ description: $event })"></k-writer-input>
+
+                    <audio
+                        v-if="audioFile"
+                        :key="audioFile.url"
+                        class="k-block-type-audio-element"
+                        controls
+                    >
+                        <source :src="audioFile.url" :type="audioFile.mime"/>
+                    </audio>
+                </div>
             </div>
-            <div @dblclick.stop>
-                <k-writer-input
-                    :inline="true"
-                    :marks="false"
-                    :placeholder="field('title').placeholder"
-                    :value="content.title"
-                    class="k-block-type-audio-title"
-                    @input="update({ title: $event })"></k-writer-input>
+        </k-block-figure>
 
-                <k-writer-input
-                    :inline="true"
-                    :marks="false"
-                    :placeholder="field('subtitle').placeholder"
-                    :style="{ color: content.backgroundcolor ? `oklch(from ${content.backgroundcolor} calc(l + 0.75) c h)` : null }"
-                    :value="content.subtitle"
-                    class="k-block-type-audio-subtitle"
-                    @input="update({ subtitle: $event })"></k-writer-input>
+        <details class="k-block-type-audio-fields" @dblclick.stop>
+            <summary>Audio settings</summary>
+            <div class="k-block-type-audio-field-controls">
+                <k-filepicker-field
+                    v-for="name in ['poster', 'source']"
+                    :key="name"
+                    v-bind="field(name)"
+                    :name="name"
+                    :value="content[name] ?? []"
+                    :disabled="disabled || field(name).disabled"
+                    @input="update({ [name]: $event })"></k-filepicker-field>
 
-                <k-writer-input
-                    :inline="true"
-                    :marks="false"
-                    :placeholder="field('description').placeholder"
-                    :value="content.description"
-                    class="k-block-type-audio-description"
-                    @input="update({ description: $event })"></k-writer-input>
-
-                <audio
-                    v-if="audioFile"
-                    :key="audioFile.url"
-                    class="k-block-type-audio-element"
-                    controls
-                >
-                    <source :src="audioFile.url" :type="audioFile.mime" />
-                </audio>
+                <k-colorpicker-input
+                    :value="content.backgroundcolor"
+                    :label="field('backgroundcolor').label"
+                    :placeholder="field('backgroundcolor').placeholder"
+                    :disabled="disabled"
+                    :alpha="false"
+                    @input="update({ backgroundcolor: $event })"></k-colorpicker-input>
             </div>
-        </div>
-    </k-block-figure>
+        </details>
+    </div>
 </template>
 
 <script>
@@ -104,6 +125,27 @@ export default {
 </script>
 
 <style lang="scss">
+.k-block-type-audio-fields {
+    margin-top: var(--spacing-3);
+}
+
+.k-block-type-audio-fields > summary {
+    cursor: pointer;
+}
+
+.k-block-type-audio-field-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    margin-top: var(--spacing-3);
+}
+
+.k-block-type-audio-field-controls > .k-filepicker-field {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
 .k-block-type-audio-wrapper {
     display: flex;
     background: #020617;
