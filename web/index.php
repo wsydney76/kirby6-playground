@@ -1,10 +1,9 @@
 <?php
 
 use Kirby\Cms\App as Kirby;
-define('KIRBY_HELPER_E', false);
+require '../bootstrap.php';
 require '../vendor/autoload.php';
 
-require '../boostrap.php';
 
 // Load dotenv?
 if (class_exists(Dotenv\Dotenv::class)) {
@@ -12,7 +11,7 @@ if (class_exists(Dotenv\Dotenv::class)) {
 }
 
 
-echo (new Kirby([
+echo new Kirby([
     'roots' => [
         'index' => __DIR__,
         'base' => $base = dirname(__DIR__),
@@ -26,4 +25,4 @@ echo (new Kirby([
         'cache' => $storage . '/cache',
         'sessions' => $storage . '/sessions',
     ]
-]))->render();
+])->render();

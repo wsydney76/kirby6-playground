@@ -3,8 +3,8 @@
     /** @var \Illuminate\Support\Collection<array-key, \Kirby\Cms\Page> $topics */
 @endphp
 
-<x-app :page="$page">
-    <x-page-blocks :page="$page" />
+<x-layouts.app :page="$page">
+    <x-page.blocks :page="$page" />
 
     <div class="prose prose-lg">
         <ul>
@@ -22,4 +22,4 @@
             @endforeach
         </ul>
     </div>
-</x-app>
+</x-layouts.app>

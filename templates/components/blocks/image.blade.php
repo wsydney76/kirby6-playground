@@ -10,9 +10,9 @@
 
 <figure {{ $attributes->class(['lg:-mx-24' => $wide]) }}>
     @if($external)
-        <x-external-image :src="$block->src()->value()" :alt="$block->alt()->value()" :ratio="$ratio" />
+        <x-blocks.image.external :src="$block->src()->value()" :alt="$block->alt()->value()" :ratio="$ratio" />
     @elseif($image)
-        <x-site-image :image="$image" :ratio="$ratio" :wide="$wide" :crop="$block->crop()->isTrue()" />
+        <x-blocks.image.site :image="$image" :ratio="$ratio" :wide="$wide" :crop="$block->crop()->isTrue()" />
     @endif
 
     @if($block->caption()->isNotEmpty() || $image?->copyright()->isNotEmpty())

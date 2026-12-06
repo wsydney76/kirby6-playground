@@ -3,7 +3,7 @@
     /** @var \Illuminate\Support\Collection<array-key, \Kirby\Cms\Page> $posts */
 @endphp
 
-<x-app :page="$page">
-    <x-page-blocks :page="$page" />
-    <x-pages-list :items="$posts->all()" heading="New Posts" />
-</x-app>
+<x-layouts.app :page="$page">
+    <x-page.blocks :page="$page" />
+    <x-page.list :items="$posts->all()" heading="New Posts" />
+</x-layouts.app>

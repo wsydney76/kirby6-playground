@@ -7,6 +7,6 @@
         ->first();
 @endphp
 
-<x-app :page="null" :title="$title" :featured-image="$featuredImage">
+<x-layouts.app :page="null" :title="$title" :featured-image="$featuredImage">
     <p>{{ $title }}</p>
-</x-app>
+</x-layouts.app>

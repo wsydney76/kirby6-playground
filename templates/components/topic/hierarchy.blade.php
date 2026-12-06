@@ -9,7 +9,7 @@
 <div {{ $attributes->class(['flex items-center space-x-4 rtl:space-x-reverse']) }}>
     @if($hasParentTopic || $children)
         @if($hasParentTopic)
-            <x-pages-buttons :items="[$parent]" />
+            <x-page.buttons :items="[$parent]" />
             <div>&gt;</div>
         @endif
 
@@ -17,7 +17,7 @@
 
         @if($children)
             <div>&gt;</div>
-            <x-pages-buttons :items="$children" />
+            <x-page.buttons :items="$children" />
         @endif
     @endif
 </div>

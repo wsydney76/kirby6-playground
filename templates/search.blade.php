@@ -4,7 +4,7 @@
     /** @var \Illuminate\Support\Collection<array-key, \Kirby\Cms\Page> $posts */
 @endphp
 
-<x-app :page="$page" main-width="xl">
+<x-layouts.app :page="$page" main-width="xl">
     <x-slot:featured></x-slot:featured>
 
     <form class="bg-white border border-slate-300 shadow-md p-4 md:flex md:space-x-4 items-center">
@@ -26,11 +26,11 @@
             <h2 class="mt-8 text-xl">
                 {{ $posts->count() }} {{ $posts->count() === 1 ? 'search result' : 'search results' }}
             </h2>
-            <x-pages-cards :items="$posts->all()" />
+            <x-page.cards :items="$posts->all()" />
         @else
             <div class="mt-4">
                 Your search for "{{ $searchQuery }}" didn’t return any results.
             </div>
         @endif
     @endif
-</x-app>
+</x-layouts.app>

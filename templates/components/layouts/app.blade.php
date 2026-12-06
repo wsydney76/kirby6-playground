@@ -22,7 +22,7 @@
 @endphp
 <!DOCTYPE html>
 <html {{ $attributes->merge(['lang' => 'en', 'dir' => 'ltr', 'style' => 'overflow-y: scroll;']) }}>
-<x-head :title="$title" :site-title="$site->title()" />
+<x-layouts.head :title="$title" :site-title="$site->title()" />
 
 @isset($body)
     {{ $body }}
@@ -34,7 +34,7 @@
         <a href="#content" class="sr-only focus:not-sr-only">Jump to content</a>
 
         <header class="mb-8 max-w-(--breakpoint-xl) mx-auto">
-            <x-nav :site="$site" :nav-pages="$pages->listed()" />
+            <x-layouts.nav :site="$site" :nav-pages="$pages->listed()" />
 
             @isset($featured)
                 {{ $featured }}
@@ -62,7 +62,7 @@
             @if($slot->isNotEmpty())
                 {{ $slot }}
             @else
-                <x-page-blocks :page="$page" />
+                <x-page.blocks :page="$page" />
             @endif
         </main>
     @endisset
@@ -72,14 +72,14 @@
     @else
         @if($pageNav)
             <div class="max-w-(--breakpoint-xl) mx-auto">
-                <x-page-nav :prev="$prev" :next="$next" />
+                <x-page.nav :prev="$prev" :next="$next" />
             </div>
         @endif
 
-        <x-footer :site="$site" :page="$page" />
+        <x-layouts.footer :site="$site" :page="$page" />
     @endisset
 
-    <x-bodyend />
+    @stack('scripts')
     </body>
 @endisset
 </html>

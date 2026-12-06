@@ -12,7 +12,7 @@
         {{ $slot }}
 
         @if($targetPage && $targetPage->intendedTemplate()->name() === 'post')
-            <x-post-card-content :target-page="$targetPage" />
+            <x-post.card-content :target-page="$targetPage" />
         @endif
     </div>
 </a>
