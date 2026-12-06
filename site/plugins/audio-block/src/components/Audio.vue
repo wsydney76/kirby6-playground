@@ -126,7 +126,7 @@ export default {
 
 <style lang="scss">
 .k-block-type-audio-fields {
-    margin-top: var(--spacing-3);
+    margin-top: 16px;
 }
 
 .k-block-type-audio-fields > summary {
@@ -137,8 +137,13 @@ export default {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--spacing-3);
-    margin-top: var(--spacing-3);
+    gap: 30px;
+    margin-top: 12px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    padding: 12px;
+    background-color: #F3F7FC;
+
 }
 
 .k-block-type-audio-field-controls > .k-filepicker-field {
