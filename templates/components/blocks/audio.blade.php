@@ -36,7 +36,11 @@
 
                 <div class="mt-4 text-sm"><x-nl2br :text="$block->description()->esc()"/></div>
 
-                <audio class="mt-8 h-8 max-w-full sm:max-w-none" controls>
+                <audio
+                    class="mt-8 h-8 max-w-full rounded-full bg-(--audio-player-background) sm:max-w-none [&::-webkit-media-controls-panel]:bg-(--audio-player-background)"
+                    style="--audio-player-background: color-mix(in srgb, {{ $block->backgroundcolor()->or('#020617')->esc() }} 25%, white);"
+                    controls
+                >
                     <source src="{{ $file->url() }}" type="{{ $file->mime() }}">
                     Your browser does not support the <code>audio</code> element.
                 </audio>

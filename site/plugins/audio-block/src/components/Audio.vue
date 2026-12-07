@@ -99,7 +99,8 @@ export default {
         wrapperStyle() {
             const backgroundColor = this.content.backgroundcolor;
             return {
-                backgroundColor: backgroundColor ? backgroundColor : null
+                backgroundColor: backgroundColor ? backgroundColor : null,
+                "--audio-player-background": `color-mix(in srgb, ${backgroundColor || "#020617"} 25%, white)`
             };
         },
 
@@ -229,9 +230,16 @@ export default {
     margin-top: 1rem;
     margin-bottom: 1rem;
     height: 2rem;
+    border-radius: 9999px;
+    background-color: var(--audio-player-background);
+}
+
+.k-block-type-audio--element::-webkit-media-controls-panel {
+    background-color: var(--audio-player-background);
 }
 
 textarea {
     margin-left: 10px;
+    padding-right: 20px;
 }
 </style>
