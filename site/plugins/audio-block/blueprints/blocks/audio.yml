@@ -38,5 +38,12 @@ fields:
     type: color
     label: Background
     placeholder: Hex color
+    options:
+      "#020617": Midnight
+      "#1F2937": Charcoal
+      "#1E3A8A": Navy
+      "#134E4A": Deep teal
+      "#3B0764": Plum
+      "#4C0519": Burgundy
     validate: audioBackgroundContrast
     help: Choose a dark background color with a contrast ratio of at least 4.5:1 against white.

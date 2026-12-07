@@ -71,6 +71,7 @@
                     :value="content.backgroundcolor"
                     :label="field('backgroundcolor').label + ' (choose a dark color)'"
                     :placeholder="field('backgroundcolor').placeholder"
+                    :options="field('backgroundcolor').options"
                     :alpha="false"
                     @input="update({ backgroundcolor: $event })"></k-color-field>
             </div>
