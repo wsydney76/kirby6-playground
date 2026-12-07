@@ -32,7 +32,7 @@ fields:
     buttons:
       - bold
       - italic
-  backgroundColor:
+  backgroundcolor:
     type: color
     label: Background
     placeholder: Hex color
