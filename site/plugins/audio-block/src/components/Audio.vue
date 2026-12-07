@@ -21,12 +21,12 @@
                         @input="update({ title: $event })"></k-text-input>
 
                     <k-text-input
-                        :aria-label="field('subtitle').label"
-                        :placeholder="field('subtitle').placeholder"
-                        :style="subtitleStyle"
-                        :value="content.subtitle"
-                        class="k-block-type-audio-subtitle"
-                        @input="update({ subtitle: $event })"></k-text-input>
+                        :aria-label="field('artist').label"
+                        :placeholder="field('artist').placeholder"
+                        :style="artistStyle"
+                        :value="content.artist"
+                        class="k-block-type-audio-artist"
+                        @input="update({ artist: $event })"></k-text-input>
 
                     <k-textarea-input
                         :buttons="false"
@@ -94,7 +94,7 @@ export default {
             };
         },
 
-        subtitleStyle() {
+        artistStyle() {
             const backgroundColor = this.content.backgroundcolor;
             return {
                 color: backgroundColor ? `oklch(from ${backgroundColor} calc(l + 0.75) c h)` : null
@@ -177,7 +177,7 @@ export default {
 }
 
 .k-block-type-audio-title,
-.k-block-type-audio-subtitle {
+.k-block-type-audio-artist {
     font-size: 1.5rem;
 }
 
@@ -198,7 +198,7 @@ export default {
     font-weight: 600;
 }
 
-.k-block-type-audio-subtitle {
+.k-block-type-audio-artist {
     margin-bottom: 1rem;
     color: #D5E1FF;
 }

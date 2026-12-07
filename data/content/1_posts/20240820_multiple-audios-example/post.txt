@@ -21,12 +21,12 @@ Bodycontent:
             "source": [
                 "file://AZWwOcmnhWttbsGb"
             ],
-            "title": "Georg Kreisler: Im Park",
-            "subtitle": "Die alten, bösen Lieder",
+            "title": "Im Park",
+            "artist": "Georg Kreisler: Die alten, bösen Lieder",
             "description": "Schatz, das Wetter ist wunderschön\nDa leid ich's net länger zuhaus...",
+            "backgroundcolor": "#661b1b",
             "controls": "true",
             "autoplay": "true",
-            "backgroundcolor": "#661b1b",
             "audiotitle": "Taubenvergiften im Park"
         },
         "id": "c5266673-2bea-4fae-a96e-d6d5cd3a0f7f",
@@ -41,12 +41,12 @@ Bodycontent:
             "source": [
                 "file://FnUUSahupb9xGzel"
             ],
-            "title": "Ute Lemper: Ich weiß nicht, zu wem ich gehöre",
-            "subtitle": "Berlin Cabaret Songs",
+            "title": "Ich weiß nicht, zu wem ich gehöre",
+            "artist": "Ute Lemper: Berlin Cabaret Songs",
             "description": "ich bin doch zu schade für einen allein...",
+            "backgroundcolor": "#0a1647",
             "controls": "true",
             "autoplay": "false",
-            "backgroundcolor": "#0a1647",
             "audiotitle": "Ich bin doch zu schade..."
         },
         "id": "e5b12542-67c7-462a-83d6-2bab455785ee",

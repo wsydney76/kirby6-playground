@@ -24,9 +24,10 @@ tabs:
         type: text
         placeholder: Title
         required: true
-      subtitle:
+      artist:
+        label: Artist
         type: text
-        placeholder: Subtitle
+        placeholder: Artist
       description:
         type: textarea
         icon: text
@@ -38,16 +39,6 @@ tabs:
   settings:
     label: Settings
     fields:
-      controls:
-        type: toggle
-        text: Show controls?
-        width: 1/2
-        default: true
-      autoplay:
-        type: toggle
-        text: autoplay
-        width: 1/2
-        default: false
       backgroundColor:
         type: color
         label: Background
