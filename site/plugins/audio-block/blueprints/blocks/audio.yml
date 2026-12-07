@@ -28,6 +28,10 @@ tabs:
         type: textarea
         icon: text
         placeholder: Description
+        buttons:
+          - bold
+          - italic
+
   settings:
     label: Settings
     fields:
