@@ -1,11 +1,9 @@
-panel.plugin("wsydney76/card", {
+window.panel.plugin("wsydney76/card", {
   blocks: {
     card: {
       data() {
         return {
-          pageheading: this.field('heading').placeholder,
-          pagesubheading: this.field('subheading').placeholder,
-          pageimage: {},
+          linkedPage: null,
         };
       },
 
@@ -13,94 +11,80 @@ panel.plugin("wsydney76/card", {
         cardType() {
           return this.content.cardtype;
         },
+        pageReference() {
+          return this.cardType === "page" ? this.content.page?.[0] : null;
+        },
         image() {
-          if(this.cardType === 'manual') {
-            return this.content.image[0] || {};
-          } else {
-            return this.pageimage|| {}
-          }
-        },
-        pageId() {
-          return this.page ? this.page.id : '';
-        },
-        page() {
-          return this.content.page[0] || {};
+          return this.cardType === "manual"
+            ? this.content.image?.[0]
+            : this.linkedPage?.content?.featuredimage?.[0];
         },
       },
 
       watch: {
-        "cardType": {
-          handler (value) {
-            this.setPage(value);
-          },
-          immediate: true
-        },
-        "page": {
-          handler (value) {
-            this.setPage(this.cardType);
-          },
-          immediate: true
-        },
-      },
+        pageReference: {
+          immediate: true,
+          async handler(reference, previous, onCleanup) {
+            this.linkedPage = null;
+            const id = typeof reference === "string" ? reference : reference?.id;
+            if (!id) return;
 
-      methods: {
-        setPage(value) {
-          if(value === 'page' && this.pageId) {
-            this.$api.get('pages/' + this.pageId.replaceAll('/', '+')).then(page => {
-              this.pageheading = page.title;
-              this.pagesubheading = page.content.subheading;
-              this.pageimage = page.content.featuredimage[0] || {};
+            let current = true;
+            onCleanup(() => {
+              current = false;
             });
-          }
+
+            try {
+              const page = await this.$api.pages.get(id);
+              if (current) this.linkedPage = page;
+            } catch {
+              // A deleted or inaccessible page leaves the placeholder visible.
+            }
+          },
         },
       },
 
       template: `
         <div @dblclick="open">
-          <k-aspect-ratio
-              class="k-block-type-card-image"
-              cover="true"
-              ratio="16/9"
-          >
-              <img
-                  v-if="image.url"
-                  :src="image.url"
-                  :alt="image.alt"
-              >
-          </k-aspect-ratio>
+          <k-image-frame
+            class="k-block-type-card-image"
+            :file="typeof image === 'string' ? image : undefined"
+            :src="image?.url"
+            :alt="image?.alt"
+            cover
+            ratio="16/9"></k-image-frame>
 
+          <div v-if="cardType === 'manual'">
+            <h2 class="k-block-type-card-heading">
+              <k-writer-input
+                :disabled="disabled"
+                :inline="true"
+                :marks="false"
+                :value="content.heading"
+                :placeholder="field('heading')?.placeholder"
+                @input="update({ heading: $event })"></k-writer-input>
+            </h2>
 
-          <div v-if="cardType == 'manual'">
-              <h2 class="k-block-type-card-heading">
-                  <k-writer
-                      ref="heading"
-                      :inline="true"
-                      :marks="false"
-                      :value="content.heading"
-                      :placeholder="field('heading').placeholder"
-                      @input="update({ heading: $event })"
-                  />
-              </h2>
-
-              <div class="k-block-type-card-text">
-                  <k-writer
-                      ref="subheading"
-                      :inline="true"
-                      :marks="false"
-                      :value="content.subheading"
-                      :placeholder="field('subheading').placeholder"
-                      @input="update({ subheading: $event })"
-                  />
-              </div>
+            <div class="k-block-type-card-text">
+              <k-writer-input
+                :disabled="disabled"
+                :inline="true"
+                :marks="false"
+                :value="content.subheading"
+                :placeholder="field('subheading')?.placeholder"
+                @input="update({ subheading: $event })"></k-writer-input>
+            </div>
           </div>
 
-          <div v-if="cardType == 'page'">
-              <h2 class="k-block-type-card-heading">{{ pageheading }}</h2>
-              <div class="k-block-type-card-text" v-html="pagesubheading"></div>
+          <div v-if="cardType === 'page'">
+            <h2 class="k-block-type-card-heading">{{ linkedPage?.title ?? field('heading')?.placeholder }}</h2>
+            <div
+              class="k-block-type-card-text"
+              v-safe-html="linkedPage ? linkedPage.content?.subheading : field('subheading')?.placeholder"
+            ></div>
           </div>
-
-      </div>
-      `
+        </div>
+      `,
     },
-  }
+  },
 });
