@@ -25,13 +25,15 @@ fields:
     label: Artist
     type: text
     placeholder: Artist
+  album:
+    label: Album
+    type: text
+    placeholder: Album
   description:
     type: textarea
     icon: text
     placeholder: Description
-    buttons:
-      - bold
-      - italic
+    buttons: false
   backgroundcolor:
     type: color
     label: Background

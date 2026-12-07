@@ -26,9 +26,17 @@
                     @endif
                 >{{ $block->artist()->esc() }}</h3>
 
-                <div class="mt-4 text-sm">{!!   markdown($block->description()) !!}</div>
+                @if($block->album()->isNotEmpty())
+                    <p class="mt-1 text-slate-300"
+                        @if($block->backgroundcolor())
+                            style="color: oklch(from {{ $block->backgroundcolor() }} calc(l + 0.75) c h);"
+                        @endif
+                    >{{ $block->album()->esc() }}</p>
+                @endif
 
-                <audio class="mt-8 h-8" controls>
+                <div class="mt-4 text-sm"><x-nl2br :text="$block->description()->esc()"/></div>
+
+                <audio class="mt-8 h-8 max-w-full sm:max-w-none" controls>
                     <source src="{{ $file->url() }}" type="{{ $file->mime() }}">
                     Your browser does not support the <code>audio</code> element.
                 </audio>

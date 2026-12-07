@@ -22,7 +22,8 @@ Bodycontent:
                 "file://AZWwOcmnhWttbsGb"
             ],
             "title": "Im Park",
-            "artist": "Georg Kreisler: Die alten, bösen Lieder",
+            "artist": "Georg Kreisler",
+            "album": "Die alten, bösen Lieder",
             "description": "Schatz, das Wetter ist wunderschön\nDa leid ich's net länger zuhaus...",
             "backgroundcolor": "#661b1b",
             "controls": "true",
@@ -42,7 +43,8 @@ Bodycontent:
                 "file://FnUUSahupb9xGzel"
             ],
             "title": "Ich weiß nicht, zu wem ich gehöre",
-            "artist": "Ute Lemper: Berlin Cabaret Songs",
+            "artist": "Ute Lemper",
+            "album": "Berlin Cabaret Songs",
             "description": "ich bin doch zu schade für einen allein...",
             "backgroundcolor": "#0a1647",
             "controls": "true",
