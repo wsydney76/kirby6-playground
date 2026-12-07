@@ -23,7 +23,6 @@
                     <k-text-input
                         :aria-label="field('artist').label"
                         :placeholder="field('artist').placeholder"
-                        :style="metadataStyle"
                         :value="content.artist"
                         class="k-block-type-audio--artist"
                         @input="update({ artist: $event })"></k-text-input>
@@ -31,7 +30,6 @@
                     <k-text-input
                         :aria-label="field('album').label"
                         :placeholder="field('album').placeholder"
-                        :style="metadataStyle"
                         :value="content.album ?? ''"
                         class="k-block-type-audio--album"
                         @input="update({ album: $event })"></k-text-input>
@@ -103,13 +101,6 @@ export default {
                 "--audio-player-background": `color-mix(in srgb, ${backgroundColor || "#020617"} 25%, white)`
             };
         },
-
-        metadataStyle() {
-            const backgroundColor = this.content.backgroundcolor;
-            return {
-                color: backgroundColor ? `oklch(from ${backgroundColor} calc(l + 0.75) c h)` : null
-            };
-        }
     },
 
     watch: {
@@ -218,7 +209,7 @@ export default {
 
 .k-block-type-audio--artist,
 .k-block-type-audio--album {
-    color: #D5E1FF;
+    opacity: 70%;
 }
 
 .k-block-type-audio--description {
