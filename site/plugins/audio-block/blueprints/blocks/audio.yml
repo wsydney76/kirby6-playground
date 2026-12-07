@@ -10,17 +10,20 @@ tabs:
         query: page.images.template('poster')
         uploads: poster
         multiple: false
+        required: true
         width: 1/2
       source:
         type: filepicker
         query: page.audio.template('audio')
         uploads: audio
         multiple: false
+        required: true
         width: 1/2
       title:
         label: Title
         type: text
         placeholder: Title
+        required: true
       subtitle:
         type: text
         placeholder: Subtitle
@@ -47,6 +50,8 @@ tabs:
         default: false
       backgroundColor:
         type: color
+        label: Background
         width: 1/2
         placeholder: Hex color
-        help: Select a dark background color, high contrast is needed for the text to be readable.
+        validate: audioBackgroundContrast
+        help: Choose a dark background color with a contrast ratio of at least 4.5:1 against white.
