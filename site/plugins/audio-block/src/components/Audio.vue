@@ -87,16 +87,18 @@ export default {
             return this.content.source?.[0] ?? null;
         },
 
-        subtitleStyle() {
+        wrapperStyle() {
             const backgroundColor = this.content.backgroundcolor;
-
             return {
-                color: backgroundColor ? `oklch(from ${backgroundColor} calc(l + 0.75) c h)` : null
+                backgroundColor: backgroundColor ? this.content.backgroundcolor : null
             };
         },
 
-        wrapperStyle() {
-            return { backgroundColor: this.content.backgroundcolor };
+        subtitleStyle() {
+            const backgroundColor = this.content.backgroundcolor;
+            return {
+                color: backgroundColor ? `oklch(from ${backgroundColor} calc(l + 0.75) c h)` : null
+            };
         }
     },
 
