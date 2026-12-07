@@ -78,7 +78,7 @@ Featuredimage: - 'file://7YhHWnFmG6QTQPEc'
 
 ----
 
-Subheading: Some favorte songs
+Subheading: Some favorite songs
 
 ----
 
