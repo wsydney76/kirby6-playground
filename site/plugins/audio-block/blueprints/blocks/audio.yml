@@ -25,13 +25,9 @@ tabs:
         type: text
         placeholder: Subtitle
       description:
-        type: writer
+        type: textarea
         icon: text
-        inline: true
         placeholder: Description
-        marks:
-          - bold
-          - italic
   settings:
     label: Settings
     fields:
