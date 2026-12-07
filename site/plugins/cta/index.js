@@ -1,6 +1,9 @@
 panel.plugin('wsydney76/cta', {
   blocks: {
     cta: {
+      data() {
+        return { target: null };
+      },
 
       template: `
         <div>
@@ -13,23 +16,24 @@ panel.plugin('wsydney76/cta', {
             :placeholder="field('heading').placeholder"
             :value="content.heading"
             class="heading"
-            @input="update({ heading: $event })"
-          />
+            @input="update({ heading: $event })"></k-writer-input>
 
 
           <k-block-figure
             :empty-text="field('image').empty"
-            :is-empty="!image.url"
+            :is-empty="!image"
             empty-icon="image"
             @open="open"
             @update="update"
           >
-            <template v-if="image.url">
+            <template v-if="image">
               <k-image-frame
-                :ratio="21/9"
-                cover="true"
-                :src="image.url"
-               >
+                ratio="21/9"
+                cover
+                :file="typeof image === 'string' ? image : undefined"
+                :src="image?.url"
+                :alt="image?.alt"
+              >
               </k-image-frame>
             </template>
 
@@ -43,13 +47,11 @@ panel.plugin('wsydney76/cta', {
               :inline="field('body').inline"
               :placeholder="field('body').placeholder"
               :value="content.body"
-              @input="update({ body: $event })"
-            />
+              @input="update({ body: $event })"></k-writer-input>
           </div>
 
 
-
-          <div v-if="target.url">
+          <div v-if="target?.url">
             <div class="button">
               <k-writer-input
                 :nodes="false"
@@ -57,22 +59,21 @@ panel.plugin('wsydney76/cta', {
                 :inline="field('caption').inline"
                 :placeholder="field('caption').placeholder"
                 :value="content.caption"
-                @input="update({ caption: $event })"
-              />
+                @input="update({ caption: $event })"></k-writer-input>
             </div>
             <div class="info" @click="open">
-              Target: {{ target.text }}
+              Target: {{ target.title ?? target.text }}
             </div>
           </div>
-          // TODO: check for existing component (k-empty has different layout)
           <div v-else
-              class="box"
-              @click="open"
-              @keyup.enter="open"
-              @keydown.space="open"
-              tabindex="0" >
-              <k-icon type="page" />
-              {{ field('target').empty }}
+               class="box"
+               @click="open"
+               @keyup.enter="open"
+               @keydown.space="open"
+               tabindex="0">
+            <!-- TODO: check for existing component (k-empty has different layout) -->
+            <k-icon type="page"></k-icon>
+            {{ field('target').empty }}
           </div>
 
         </div>
@@ -80,10 +81,34 @@ panel.plugin('wsydney76/cta', {
 
       computed: {
         image() {
-          return this.content.image[0] || {};
+          return this.content.image?.[0];
         },
-        target() {
-          return target = this.content.target[0] || {};
+        targetReference() {
+          return this.content.target?.[0];
+        },
+      },
+      watch: {
+        targetReference: {
+          immediate: true,
+          async handler(reference, previous, onCleanup) {
+            this.target = reference?.url ? reference : null;
+            if (this.target) return;
+
+            const id = typeof reference === 'string' ? reference : reference?.uuid ?? reference?.id;
+            if (!id) return;
+
+            let current = true;
+            onCleanup(() => {
+              current = false;
+            });
+
+            try {
+              const page = await this.$api.pages.get(id);
+              if (current) this.target = page;
+            } catch {
+              // Keep the placeholder visible when the page cannot be loaded.
+            }
+          },
         },
       },
       methods: {
