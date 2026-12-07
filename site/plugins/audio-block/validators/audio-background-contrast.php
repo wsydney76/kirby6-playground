@@ -1,11 +1,12 @@
 <?php
 
-namespace Cookbook\AudioBlock;
+return function (?string $value): bool {
+    if ($value === null || $value === '') {
+        return true;
+    }
 
-function audioBackgroundContrastRatio(?string $value): ?float
-{
-    if ($value === null || preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD', $value) !== 1) {
-        return null;
+    if (preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD', $value) !== 1) {
+        return false;
     }
 
     $hex = substr($value, 1);
@@ -24,14 +25,5 @@ function audioBackgroundContrastRatio(?string $value): ?float
     $luminance = 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue;
 
     // White has a relative luminance of 1.
-    return 1.05 / ($luminance + 0.05);
-}
-
-return function (?string $value): bool {
-    if ($value === null || $value === '') {
-        return true;
-    }
-
-    $ratio = audioBackgroundContrastRatio($value);
-    return $ratio !== null && $ratio >= 4.5;
+    return 1.05 / ($luminance + 0.05) >= 4.5;
 };
