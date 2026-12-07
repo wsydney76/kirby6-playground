@@ -145,8 +145,8 @@ export default {
 }
 
 .k-block-type-audio--field-controls {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     align-items: flex-start;
     gap: 30px;
     margin-top: 12px;
@@ -155,11 +155,6 @@ export default {
     padding: 12px;
     background-color: #F3F7FC;
 
-}
-
-.k-block-type-audio--field-controls > .k-filepicker-field {
-    flex: 1 1 12rem;
-    min-width: 0;
 }
 
 .k-block-type-audio--wrapper {
