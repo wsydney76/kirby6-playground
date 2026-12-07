@@ -90,7 +90,7 @@ export default {
         wrapperStyle() {
             const backgroundColor = this.content.backgroundcolor;
             return {
-                backgroundColor: backgroundColor ? this.content.backgroundcolor : null
+                backgroundColor: backgroundColor ? backgroundColor : null
             };
         },
 
