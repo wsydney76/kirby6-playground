@@ -65,7 +65,7 @@ Bodycontent:
     },
     {
         "content": {
-            "code": "document.addEventListener('play', function(e) {\n    var allAudios = document.getElementsByTagName('audio');\n    for(var i = 0; i < allAudios.length; i++) {\n        if(allAudios[i] !== e.target) {\n            allAudios[i].pause();\n            allAudios[i].currentTime = 0; // Optionally reset the audio to the start\n        }\n    }\n}, true);",
+            "code": "document.addEventListener('play', (e) => {\n    document.querySelectorAll('audio').forEach((audio) => {\n        if (audio !== e.target) audio.pause();\n    });\n}, true);",
             "language": "js"
         },
         "id": "8c50e85c-480b-4e14-bb2f-086e7caa4677",

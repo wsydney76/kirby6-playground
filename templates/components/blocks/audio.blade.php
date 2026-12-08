@@ -45,14 +45,10 @@
 
 @pushOnce('scripts')
     <script>
-        document.addEventListener('play', function(e) {
-            var allAudios = document.getElementsByTagName('audio');
-            for (var i = 0; i < allAudios.length; i++) {
-                if (allAudios[i] !== e.target) {
-                    allAudios[i].pause();
-                    allAudios[i].currentTime = 0; // Optionally reset the audio to the start
-                }
-            }
+        document.addEventListener('play', (e) => {
+            document.querySelectorAll('audio').forEach((audio) => {
+                if (audio !== e.target) audio.pause();
+            });
         }, true);
     </script>
 @endpushOnce
