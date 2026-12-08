@@ -1,5 +1,6 @@
 name: Audio
 icon: file-audio
+wysiwyg: true
 label: "{{ audio.title }}"
 fields:
   audio:
