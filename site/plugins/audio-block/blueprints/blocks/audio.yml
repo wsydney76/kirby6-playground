@@ -1,4 +1,4 @@
-name: Audio
+name: Audio Legacy
 icon: file-audio
 label: "{{ title }}"
 tabs:

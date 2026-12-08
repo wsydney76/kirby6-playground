@@ -17,12 +17,12 @@
         @endif
         <div class="px-8 py-4 flex items-center">
             <div>
-                <h2 class="text-2xl font-semibold">{{ $track->get('title')->esc() }}</h2>
+                <h2 class="text-2xl font-semibold">{{ $track->get('title')->value() }}</h2>
 
-                <h3 class="mt-2 text-2xl text-white/85">{{ $track->get('artist')->esc() }}</h3>
+                <h3 class="mt-2 text-2xl text-white/85">{{ $track->get('artist')->value() }}</h3>
 
                 @if($track->get('album')->isNotEmpty())
-                    <p class="mt-1 text-white/85">{{ $track->get('album')->esc() }}</p>
+                    <p class="mt-1 text-white/85">{{ $track->get('album')->value() }}</p>
                 @endif
 
                 <div class="mt-4 text-sm">

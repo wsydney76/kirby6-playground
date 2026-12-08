@@ -7,6 +7,15 @@ Bodycontent:
 [
     {
         "content": {
+            "level": "h2",
+            "text": "The Legacy Version"
+        },
+        "id": "33b91c72-faa2-4822-bbce-46bc13b1b604",
+        "isHidden": false,
+        "type": "heading"
+    },
+    {
+        "content": {
             "poster": [
                 "file://isahys0ojmlapgqc"
             ],
@@ -22,6 +31,59 @@ Bodycontent:
         "id": "7e262292-eab9-4e03-9a26-ddfc6d3277d8",
         "isHidden": false,
         "type": "audio"
+    },
+    {
+        "content": {
+            "text": "<p>This is the version from Kirby's cookbook, ported to Kirby 6.</p>"
+        },
+        "id": "b54ff2a9-f222-42ee-be60-2ed600882f47",
+        "isHidden": false,
+        "type": "text"
+    },
+    {
+        "content": {
+            "level": "h2",
+            "text": "The Extended Version"
+        },
+        "id": "e3bd576f-1bd9-4042-98d5-76aa59285152",
+        "isHidden": false,
+        "type": "heading"
+    },
+    {
+        "content": {
+            "audio": {
+                "poster": [
+                    "file://isahys0ojmlapgqc"
+                ],
+                "source": [
+                    "file://v5ge18zqo1zzebse"
+                ],
+                "title": "Choices",
+                "artist": "Leonard Cohen",
+                "album": "Can't forget",
+                "description": "I’ve had choices since the day that I was born\nThere were voices that told me right from wrong\nIf I had listened, I wouldn’t be here today\nLiving and dying with the choices I’ve made",
+                "backgroundcolor": "#3b0764"
+            }
+        },
+        "id": "e8b77d5a-675c-4806-851a-8ba396ade811",
+        "isHidden": false,
+        "type": "audioextended"
+    },
+    {
+        "content": {
+            "text": "<p>This is an extended version, with more <strong>features</strong>:</p>"
+        },
+        "id": "4f0e5918-a09c-472d-90ea-ff9f3fec551e",
+        "isHidden": false,
+        "type": "text"
+    },
+    {
+        "content": {
+            "text": "<ul><li>Can be used as block or as standalone field</li><li>Dedicated field for artist and album</li><li>Upload/select image and audio file from the field preview, without opening a drawer</li><li>Customizable background color, with validation for insufficient contrast or invalid hex color</li></ul>"
+        },
+        "id": "cbcd8548-783e-4023-bb10-3d7a3cdb1f35",
+        "isHidden": false,
+        "type": "list"
     }
 ]
 

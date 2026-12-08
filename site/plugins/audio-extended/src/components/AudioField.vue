@@ -195,7 +195,7 @@ export default {
                 this.poster = null;
                 const item = await this.loadItem("poster", id, onCleanup);
                 if (item?.url) {
-                    this.poster = { ...item.image, src: item.image?.src || item.url };
+                    this.poster = { ...item.image, src: item.url, srcset: undefined };
                 }
             }
         },

@@ -7,7 +7,7 @@
 @if($attributes->isNotEmpty())
     <div {{ $attributes }}>
         @endif
-        {!!   markdown($block->text()) !!}
+        {!! markdown($block->text()) !!}
         @if($attributes->isNotEmpty())
     </div>
 @endif
