@@ -1,91 +1,100 @@
 <template>
     <k-field :label="label" :help="help" :required="required" :disabled="disabled" class="k-audio-field">
-        <div class="k-audio-field--wrapper" :style="wrapperStyle">
-            <div class="k-audio-field--poster">
-                <k-image-frame
-                    v-if="poster"
-                    v-bind="poster"
-                    :cover="true"
-                ></k-image-frame>
-            </div>
-            <div class="k-audio-field--panel" @dblclick.stop>
-                <k-text-input
-                    ref="title"
-                    :aria-label="field('title').label"
-                    :placeholder="field('title').placeholder"
-                    :disabled="disabled"
-                    :value="content.title"
-                    class="k-audio-field--title"
-                    @input="update({ title: $event })"></k-text-input>
-
-                <k-text-input
-                    :aria-label="field('artist').label"
-                    :placeholder="field('artist').placeholder"
-                    :disabled="disabled"
-                    :value="content.artist"
-                    class="k-audio-field--artist"
-                    @input="update({ artist: $event })"></k-text-input>
-
-                <k-text-input
-                    :aria-label="field('album').label"
-                    :placeholder="field('album').placeholder"
-                    :disabled="disabled"
-                    :value="content.album ?? ''"
-                    class="k-audio-field--album"
-                    @input="update({ album: $event })"></k-text-input>
-
-                <k-textarea-input
-                    :buttons="false"
-                    :placeholder="field('description').placeholder"
-                    :disabled="disabled"
-                    :value="content.description"
-                    class="k-audio-field--description"
-                    @input="update({ description: $event })"></k-textarea-input>
-
-                <audio
-                    v-if="audioFile"
-                    :key="audioFile.url"
-                    aria-label="Audio player"
-                    class="k-audio-field--element"
-                    controls
-                >
-                    <source :src="audioFile.url" :type="audioFile.mime"/>
-                </audio>
-            </div>
-        </div>
-
-        <details class="k-audio-field--fields" @dblclick.stop>
-            <summary>Audio settings</summary>
-            <div class="k-audio-field--field-controls">
-                <k-filepicker-field
-                    v-for="name in ['poster', 'source']"
-                    :key="name"
-                    v-bind="field(name)"
-                    :name="name"
-                    :disabled="disabled || field(name).disabled"
-                    :value="content[name] ?? []"
-                    @input="update({ [name]: $event })"></k-filepicker-field>
-
-                <div>
-                    <k-color-field
+        <k-fieldset
+            v-if="!showPreview"
+            :disabled="disabled"
+            :fields="subfields"
+            :value="{ ...content }"
+            @input="update"
+        />
+        <template v-else>
+            <div class="k-audio-field--wrapper" :style="wrapperStyle">
+                <div class="k-audio-field--poster">
+                    <k-image-frame
+                        v-if="poster"
+                        v-bind="poster"
+                        :cover="true"
+                    ></k-image-frame>
+                </div>
+                <div class="k-audio-field--panel" @dblclick.stop>
+                    <k-text-input
+                        ref="title"
+                        :aria-label="field('title').label"
+                        :placeholder="field('title').placeholder"
                         :disabled="disabled"
-                        :value="content.backgroundcolor"
-                        :label="field('backgroundcolor').label + ' (choose a dark color)'"
-                        :placeholder="field('backgroundcolor').placeholder"
-                        :options="field('backgroundcolor').options"
-                        :alpha="false"
-                        @input="update({ backgroundcolor: $event })"></k-color-field>
-                    <p
-                        class="k-audio-field--contrast-status"
-                        :class="{ 'k-audio-field--contrast-status-valid': hasSufficientContrast }"
-                        role="status"
+                        :value="content.title"
+                        class="k-audio-field--title"
+                        @input="update({ title: $event })"></k-text-input>
+
+                    <k-text-input
+                        :aria-label="field('artist').label"
+                        :placeholder="field('artist').placeholder"
+                        :disabled="disabled"
+                        :value="content.artist"
+                        class="k-audio-field--artist"
+                        @input="update({ artist: $event })"></k-text-input>
+
+                    <k-text-input
+                        :aria-label="field('album').label"
+                        :placeholder="field('album').placeholder"
+                        :disabled="disabled"
+                        :value="content.album ?? ''"
+                        class="k-audio-field--album"
+                        @input="update({ album: $event })"></k-text-input>
+
+                    <k-textarea-input
+                        :buttons="false"
+                        :placeholder="field('description').placeholder"
+                        :disabled="disabled"
+                        :value="content.description"
+                        class="k-audio-field--description"
+                        @input="update({ description: $event })"></k-textarea-input>
+
+                    <audio
+                        v-if="audioFile"
+                        :key="audioFile.url"
+                        aria-label="Audio player"
+                        class="k-audio-field--element"
+                        controls
                     >
-                        <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
-                        {{ backgroundColorStatus }}
-                    </p>
+                        <source :src="audioFile.url" :type="audioFile.mime"/>
+                    </audio>
                 </div>
             </div>
-        </details>
+
+            <details class="k-audio-field--fields" @dblclick.stop>
+                <summary>Audio settings</summary>
+                <div class="k-audio-field--field-controls">
+                    <k-filepicker-field
+                        v-for="name in ['poster', 'source']"
+                        :key="name"
+                        v-bind="field(name)"
+                        :name="name"
+                        :disabled="disabled || field(name).disabled"
+                        :value="content[name] ?? []"
+                        @input="update({ [name]: $event })"></k-filepicker-field>
+
+                    <div>
+                        <k-color-field
+                            :disabled="disabled"
+                            :value="content.backgroundcolor"
+                            :label="field('backgroundcolor').label + ' (choose a dark color)'"
+                            :placeholder="field('backgroundcolor').placeholder"
+                            :options="field('backgroundcolor').options"
+                            :alpha="false"
+                            @input="update({ backgroundcolor: $event })"></k-color-field>
+                        <p
+                            class="k-audio-field--contrast-status"
+                            :class="{ 'k-audio-field--contrast-status-valid': hasSufficientContrast }"
+                            role="status"
+                        >
+                            <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
+                            {{ backgroundColorStatus }}
+                        </p>
+                    </div>
+                </div>
+            </details>
+        </template>
     </k-field>
 </template>
 
@@ -98,6 +107,7 @@ export default {
         help: String,
         label: String,
         required: Boolean,
+        showPreview: { type: Boolean, default: true },
         value: [Array, Object]
     },
 
@@ -120,11 +130,11 @@ export default {
         },
 
         posterId() {
-            return this.content.poster?.[0];
+            return this.showPreview ? this.content.poster?.[0] : undefined;
         },
 
         sourceId() {
-            return this.content.source?.[0];
+            return this.showPreview ? this.content.source?.[0] : undefined;
         },
 
         isBackgroundColorValid() {

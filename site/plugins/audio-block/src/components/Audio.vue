@@ -5,6 +5,7 @@
             v-bind="field('audio')"
             :disabled="disabled || field('audio').disabled"
             :label="null"
+            :show-preview="true"
             :value="content.audio"
             @input="update({ audio: $event })"></k-audio-field>
     </k-block-figure>
