@@ -28,6 +28,8 @@ The plugin supplies the [block blueprint](blueprints/blocks/audio.yml), the [sha
 
 ## Frontend rendering
 
+The Audio field is a subclass of the [Object field](https://getkirby.com/docs/reference/panel/fields/object#how-to-use-in-templates-snippets).
+
 Retrieve audio data from a page or block via the `toObject()` method, e.g. `$page->audioTrack()->toObject()` or `$block->audio()->toObject()`.
 
 ### Blade example
