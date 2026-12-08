@@ -79,7 +79,7 @@
                         role="status"
                     >
                         <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
-                        {{ hasSufficientContrast ? 'Sufficient contrast' : 'Insufficient contrast' }}
+                        {{ backgroundColorStatus }}
                     </p>
                 </div>
             </div>
@@ -104,6 +104,19 @@ export default {
             return this.content.source?.[0] ?? null;
         },
 
+        isBackgroundColorValid() {
+            const color = this.content.backgroundcolor;
+            return color == null || color === "" || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color);
+        },
+
+        backgroundColorStatus() {
+            if (!this.isBackgroundColorValid) {
+                return "Invalid hex color.";
+            }
+
+            return this.hasSufficientContrast ? "Sufficient contrast" : "Insufficient contrast";
+        },
+
         hasSufficientContrast() {
             // implements the WCAG 2.1 / 2.2 Level AA contrast requirement,
             // which requires a minimum contrast ratio of 4.5:1 for normal-sized text.
@@ -112,7 +125,7 @@ export default {
                 return true;
             }
 
-            if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) {
+            if (!this.isBackgroundColorValid) {
                 return false;
             }
 

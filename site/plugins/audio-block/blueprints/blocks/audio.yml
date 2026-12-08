@@ -37,7 +37,7 @@ fields:
   backgroundcolor:
     type: color
     label: Background
-    placeholder: Hex color
+    placeholder: "Hex color, #rgb or #rrggbb"
     options:
       "#020617": Midnight
       "#1F2937": Charcoal
