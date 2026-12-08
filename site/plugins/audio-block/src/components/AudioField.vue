@@ -10,6 +10,7 @@
             </div>
             <div class="k-audio-field--panel" @dblclick.stop>
                 <k-text-input
+                    ref="title"
                     :aria-label="field('title').label"
                     :placeholder="field('title').placeholder"
                     :disabled="disabled"
@@ -203,6 +204,10 @@ export default {
     },
 
     methods: {
+        focus() {
+            this.$refs.title.$el.focus();
+        },
+
         field(name) {
             return this.subfields[name];
         },

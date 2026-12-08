@@ -9,3 +9,17 @@ panel.plugin("cookbook/audio-block", {
     audio: Audio
   }
 });
+
+document.addEventListener("play", (event) => {
+  const player = event.target;
+
+  if (!(player instanceof HTMLAudioElement)) {
+    return;
+  }
+
+  document.querySelectorAll("audio").forEach((audio) => {
+    if (audio !== player) {
+      audio.pause();
+    }
+  });
+}, true);
