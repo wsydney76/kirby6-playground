@@ -5,8 +5,7 @@
             :disabled="disabled"
             :fields="subfields"
             :value="{ ...content }"
-            @input="update"
-        />
+            @input="update"></k-fieldset>
         <template v-else>
             <div class="k-audio-field--wrapper" :style="wrapperStyle">
                 <div class="k-audio-field--poster">
