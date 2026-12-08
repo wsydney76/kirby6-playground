@@ -65,13 +65,23 @@
                     :value="content[name] ?? []"
                     @input="update({ [name]: $event })"></k-filepicker-field>
 
-                <k-color-field
-                    :value="content.backgroundcolor"
-                    :label="field('backgroundcolor').label + ' (choose a dark color)'"
-                    :placeholder="field('backgroundcolor').placeholder"
-                    :options="field('backgroundcolor').options"
-                    :alpha="false"
-                    @input="update({ backgroundcolor: $event })"></k-color-field>
+                <div>
+                    <k-color-field
+                        :value="content.backgroundcolor"
+                        :label="field('backgroundcolor').label + ' (choose a dark color)'"
+                        :placeholder="field('backgroundcolor').placeholder"
+                        :options="field('backgroundcolor').options"
+                        :alpha="false"
+                        @input="update({ backgroundcolor: $event })"></k-color-field>
+                    <p
+                        class="k-block-type-audio--contrast-status"
+                        :class="{ 'k-block-type-audio--contrast-status-valid': hasSufficientContrast }"
+                        role="status"
+                    >
+                        <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true" />
+                        {{ hasSufficientContrast ? 'Sufficient contrast' : 'Insufficient contrast' }}
+                    </p>
+                </div>
             </div>
         </details>
     </div>
@@ -92,6 +102,34 @@ export default {
 
         source() {
             return this.content.source?.[0] ?? null;
+        },
+
+        hasSufficientContrast() {
+            const color = this.content.backgroundcolor;
+            if (color == null || color === "") {
+                return true;
+            }
+
+            if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) {
+                return false;
+            }
+
+            const hex = color.slice(1);
+            const channels = hex.length === 3
+                ? [...hex].map(digit => digit.repeat(2))
+                : hex.match(/../g);
+
+            const [red, green, blue] = channels.map(channel => {
+                const srgb = parseInt(channel, 16) / 255;
+                return srgb <= 0.04045
+                    ? srgb / 12.92
+                    : ((srgb + 0.055) / 1.055) ** 2.4;
+            });
+
+            const luminance = 0.2126 * red + 70152 * green + 0.0722 * blue;
+            const contrast = 1.05 / (luminance + 0.05);
+
+            return contrast >= 4.5;
         },
 
         wrapperStyle() {
@@ -157,6 +195,19 @@ export default {
 
 }
 
+.k-block-type-audio--contrast-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: #a31621;
+    font-size: var(--text-sm);
+}
+
+.k-block-type-audio--contrast-status-valid {
+    color: #166534;
+}
+
 .k-block-type-audio--wrapper {
     display: flex;
     background: #020617;
@@ -204,7 +255,7 @@ export default {
 
 .k-block-type-audio--artist,
 .k-block-type-audio--album {
-    opacity: 70%;
+    opacity: 85%;
 }
 
 .k-block-type-audio--description {

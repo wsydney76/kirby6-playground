@@ -20,10 +20,10 @@
             <div>
                 <h2 class="text-2xl font-semibold">{{ $block->title()->esc() }}</h2>
 
-                <h3 class="mt-2 text-2xl text-white/70">{{ $block->artist()->esc() }}</h3>
+                <h3 class="mt-2 text-2xl text-white/85">{{ $block->artist()->esc() }}</h3>
 
                 @if($block->album()->isNotEmpty())
-                    <p class="mt-1 text-white/70">{{ $block->album()->esc() }}</p>
+                    <p class="mt-1 text-white/85">{{ $block->album()->esc() }}</p>
                 @endif
 
                 <div class="mt-4 text-sm">
