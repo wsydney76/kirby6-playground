@@ -78,7 +78,7 @@
                         :class="{ 'k-block-type-audio--contrast-status-valid': hasSufficientContrast }"
                         role="status"
                     >
-                        <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true" />
+                        <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
                         {{ hasSufficientContrast ? 'Sufficient contrast' : 'Insufficient contrast' }}
                     </p>
                 </div>
@@ -105,6 +105,8 @@ export default {
         },
 
         hasSufficientContrast() {
+            // implements the WCAG 2.1 / 2.2 Level AA contrast requirement,
+            // which requires a minimum contrast ratio of 4.5:1 for normal-sized text.
             const color = this.content.backgroundcolor;
             if (color == null || color === "") {
                 return true;
@@ -126,7 +128,7 @@ export default {
                     : ((srgb + 0.055) / 1.055) ** 2.4;
             });
 
-            const luminance = 0.2126 * red + 70152 * green + 0.0722 * blue;
+            const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
             const contrast = 1.05 / (luminance + 0.05);
 
             return contrast >= 4.5;
