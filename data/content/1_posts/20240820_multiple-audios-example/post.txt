@@ -15,20 +15,22 @@ Bodycontent:
     },
     {
         "content": {
-            "poster": [
-                "file://62A8MYoiIHH5p8Ww"
-            ],
-            "source": [
-                "file://AZWwOcmnhWttbsGb"
-            ],
-            "title": "Im Park",
-            "artist": "Georg Kreisler",
-            "album": "Die alten, bösen Lieder",
-            "description": "Schatz, das Wetter ist wunderschön\nDa leid ich's net länger zuhaus...",
-            "backgroundcolor": "#661b1b",
-            "controls": "true",
-            "autoplay": "true",
-            "audiotitle": "Taubenvergiften im Park"
+            "audio": {
+                "poster": [
+                    "file://62A8MYoiIHH5p8Ww"
+                ],
+                "source": [
+                    "file://AZWwOcmnhWttbsGb"
+                ],
+                "title": "Im Park",
+                "artist": "Georg Kreisler",
+                "album": "Die alten, bösen Lieder",
+                "description": "Schatz, das Wetter ist wunderschön\nDa leid ich's net länger zuhaus...",
+                "backgroundcolor": "#661b1b",
+                "controls": "true",
+                "autoplay": "true",
+                "audiotitle": "Taubenvergiften im Park"
+            }
         },
         "id": "c5266673-2bea-4fae-a96e-d6d5cd3a0f7f",
         "isHidden": false,
@@ -36,20 +38,22 @@ Bodycontent:
     },
     {
         "content": {
-            "poster": [
-                "file://enqhKYsMikDZy89D"
-            ],
-            "source": [
-                "file://FnUUSahupb9xGzel"
-            ],
-            "title": "Ich weiß nicht, zu wem ich gehöre",
-            "artist": "Ute Lemper",
-            "album": "Berlin Cabaret Songs",
-            "description": "ich bin doch zu schade für einen allein...",
-            "backgroundcolor": "#0a1647",
-            "controls": "true",
-            "autoplay": "false",
-            "audiotitle": "Ich bin doch zu schade..."
+            "audio": {
+                "poster": [
+                    "file://enqhKYsMikDZy89D"
+                ],
+                "source": [
+                    "file://FnUUSahupb9xGzel"
+                ],
+                "title": "Ich weiß nicht, zu wem ich gehöre",
+                "artist": "Ute Lemper",
+                "album": "Berlin Cabaret Songs",
+                "description": "ich bin doch zu schade für einen allein...",
+                "backgroundcolor": "#0a1647",
+                "controls": "true",
+                "autoplay": "false",
+                "audiotitle": "Ich bin doch zu schade..."
+            }
         },
         "id": "e5b12542-67c7-462a-83d6-2bab455785ee",
         "isHidden": false,

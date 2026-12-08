@@ -126,51 +126,100 @@ Color2: #6c5b7b
 
 ----
 
+Entriestext:
+
+- 'Text Line One'
+- 'Text Line Two'
+- 'Text Line Three'
+
+----
+
+Entriescolor:
+
+- '#6c5b7b'
+- '#c06c84'
+
+----
+
+Entriesdates:
+
+- '2025-05-08'
+- '2025-05-16'
+
+----
+
+Entries:
+
+- photography
+- architecture
+
+----
+
+Featuredimage: - 'file://6KjGJmFXalvbSbDq'
+
+----
+
+Subheading: My Subheading
+
+----
+
+Author: - 'user://3f6MDCar'
+
+----
+
+Date: 2025-05-27 09:55:00
+
+----
+
+Topics: - 'page://vZl9MFOeAQhXo8PA'
+
+----
+
 Related:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Related2:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Related3:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Images:
 
-- file://6KjGJmFXalvbSbDq
-- file://nvuU9x6z3rzsulmE
-- file://BORHJ5snImRT8yo8
+- 'file://6KjGJmFXalvbSbDq'
+- 'file://nvuU9x6z3rzsulmE'
+- 'file://BORHJ5snImRT8yo8'
 
 ----
 
 Imagescardlets:
 
-- file://urLWJyS9DPvlflNF
-- file://U5krAPABycjuqHRJ
-- file://7qATyysiRHHq6vCS
+- 'file://urLWJyS9DPvlflNF'
+- 'file://U5krAPABycjuqHRJ'
+- 'file://7qATyysiRHHq6vCS'
 
 ----
 
 Images2:
 
-- file://BORHJ5snImRT8yo8
-- file://nvuU9x6z3rzsulmE
-- file://1m8ggMQklfxu078x
+- 'file://BORHJ5snImRT8yo8'
+- 'file://nvuU9x6z3rzsulmE'
+- 'file://1m8ggMQklfxu078x'
 
 ----
 
@@ -184,113 +233,123 @@ Tags: Test, Demo
 
 Sizetiny:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Sizesmall:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Sizesmedium:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Sizeslarge:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Sizeshuge:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Ratiosquare:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Ratiohigh:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Ratiolandscape:
 
-- page://91WdH9M6xNXJoNq4
-- page://qAZnwh7gtbmamigE
-- page://YxpYkHrWgINJI6ue
+- 'page://91WdH9M6xNXJoNq4'
+- 'page://qAZnwh7gtbmamigE'
+- 'page://YxpYkHrWgINJI6ue'
 
 ----
 
 Contact:
 
 photo:
-  - file://6KjGJmFXalvbSbDq
-name: Jane Doe
+  - 'file://6KjGJmFXalvbSbDq'
+name: 'Jane Doe'
 email: main@example.com
-phone: +49 123 45678
-text: ""
+phone: '+49 123 45678'
+text: ''
 
 ----
 
 Addresses:
 
-- 
-  street: Seestraße 12
-  zip: "12345"
+-
+  street: 'Seestraße 12'
+  zip: '12345'
   city: Hamburg
-  description: |
+  description: |-
     Praesent ac sem eget est egestas volutpat. Curabitur turpis. Praesent ac sem eget est egestas volutpat.
-    
+
     Vestibulum ullamcorper mauris at ligula. Suspendisse non nisl sit amet velit hendrerit rutrum. Nullam cursus lacinia erat.
   contact:
-    name: Sabine Mustermann
-    phone: +49 987 54321
-- 
-  street: Hauptstraße 12a
-  zip: "98765"
+    name: 'Sabine Mustermann'
+    phone: '+49 987 54321'
+-
+  street: 'Hauptstraße 12a'
+  zip: '98765'
   city: Berlin
-  description: |
+  description: |-
     Nullam vel sem. Praesent nonummy mi in odio. Curabitur ligula sapien, tincidunt non, euismod vitae, posuere imperdiet, leo. Sed a libero. Curabitur ullamcorper ultricies nisi.
-    
+
     Phasellus ullamcorper ipsum rutrum nunc. Morbi ac felis. Cras id dui. Phasellus volutpat, metus eget egestas mollis, lacus lacus blandit dui, id egestas quam mauris ut lacus. Donec orci lectus, aliquam ut, faucibus non, euismod id, nulla.
   contact:
-    name: Max Mustermann
-    phone: +49 555 77777
-- 
-  street: Marktplatz 18
-  zip: "55555"
+    name: 'Max Mustermann'
+    phone: '+49 555 77777'
+-
+  street: 'Marktplatz 18'
+  zip: '55555'
   city: KLeinfinstenich
-  description: >
-    Pellentesque auctor neque nec urna.
-    Pellentesque dapibus hendrerit tortor.
-    Cras dapibus. Ut a nisl id ante tempus
-    hendrerit.
-  contact: ""
+  description: 'Pellentesque auctor neque nec urna. Pellentesque dapibus hendrerit tortor. Cras dapibus. Ut a nisl id ante tempus hendrerit.'
+  contact: []
+
+----
+
+Audiotrack:
+
+poster:
+  - 'file://ulibj3jdfinfgqgz'
+source:
+  - 'file://tztkun85xjwsaxst'
+title: 'Que sera, sera'
+artist: 'Doris Day'
+album: 'Best of'
+description: 'Tellus vendor consectetur aenean tellus elementum consectetur nisi. Tellus sit dolor elementum consectetur vendor. Leo.'
+backgroundcolor: ''
 
 ----
 
@@ -367,55 +426,6 @@ Blocksfield:
         "type": "quote"
     }
 ]
-
-----
-
-Entriestext:
-
-- Text Line One
-- Text Line Two
-- Text Line Three
-
-----
-
-Entriescolor:
-
-- '#6c5b7b'
-- '#c06c84'
-
-----
-
-Entriesdates:
-
-- 2025-05-08
-- 2025-05-16
-
-----
-
-Entries:
-
-- photography
-- architecture
-
-----
-
-Featuredimage: - file://6KjGJmFXalvbSbDq
-
-----
-
-Subheading: My Subheading
-
-----
-
-Author: - user://3f6MDCar
-
-----
-
-Date: 2025-05-27 09:55:00
-
-----
-
-Topics: - page://vZl9MFOeAQhXo8PA
 
 ----
 

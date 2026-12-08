@@ -49,6 +49,7 @@
     ];
     $contact = $content->get('contact')->toObject();
     $addresses = $content->get('addresses')->toStructure();
+    $audioTrack = $content->get('audioTrack')->toObject();
     $blocks = $content->get('blocksField')->toBlocks();
     $topics = $content->get('topics')->toPages();
 @endphp
@@ -225,6 +226,11 @@
                         <x-contact :contact="$address->contact()->toObject()" heading="Contact" />
                     </div>
                 @endforeach
+            @endif
+
+            @if($audioTrack->get('source')->toFile())
+                <h3>Standalone Audio</h3>
+                <x-audio :track="$audioTrack" />
             @endif
 
             @if($blocks->isNotEmpty())
