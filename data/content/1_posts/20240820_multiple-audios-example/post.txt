@@ -34,7 +34,7 @@ Bodycontent:
         },
         "id": "c5266673-2bea-4fae-a96e-d6d5cd3a0f7f",
         "isHidden": false,
-        "type": "audio"
+        "type": "audioextended"
     },
     {
         "content": {
@@ -57,7 +57,7 @@ Bodycontent:
         },
         "id": "e5b12542-67c7-462a-83d6-2bab455785ee",
         "isHidden": false,
-        "type": "audio"
+        "type": "audioextended"
     },
     {
         "content": {

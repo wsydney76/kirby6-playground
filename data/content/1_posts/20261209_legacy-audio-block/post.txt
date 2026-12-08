@@ -1,0 +1,50 @@
+Title: Legacy Audio Block
+
+----
+
+Bodycontent:
+
+[
+    {
+        "content": {
+            "poster": [
+                "file://isahys0ojmlapgqc"
+            ],
+            "source": [
+                "file://v5ge18zqo1zzebse"
+            ],
+            "title": "Choices",
+            "subtitle": "By Leonard Cohen",
+            "description": "I’ve had choices since the day that I was born<br>There were voices that told me right from wrong<br>If I had listened, I wouldn’t be here today<br>Living and dying with the choices I’ve made",
+            "controls": "true",
+            "autoplay": "false"
+        },
+        "id": "7e262292-eab9-4e03-9a26-ddfc6d3277d8",
+        "isHidden": false,
+        "type": "audio"
+    }
+]
+
+----
+
+Featuredimage: - 'file://5vghd8ik5mob4ji9'
+
+----
+
+Subheading: Deprecated - use Audio Extended instead
+
+----
+
+Author: - 'user://3f6MDCar'
+
+----
+
+Date: 2026-12-09 00:05:00
+
+----
+
+Topics: 
+
+----
+
+Uuid: vlpsjqnphffkbr28

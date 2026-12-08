@@ -1,21 +1,160 @@
 <template>
-    <k-block-figure @open="open">
-        <k-audio-field
-            ref="audio"
-            v-bind="field('audio')"
-            :disabled="disabled || field('audio').disabled"
-            :label="null"
-            :show-preview="true"
-            :value="content.audio"
-            @input="update({ audio: $event })"></k-audio-field>
+    <k-block-figure
+        :is-empty="!audioFile"
+        empty-icon="audio-file"
+        empty-text="No file selected yet …"
+        @open="open"
+        @update="update"
+    >
+        <div class="k-block-type-audio-wrapper">
+            <div class="k-block-type-audio-poster">
+                <k-image-frame
+                    v-if="poster"
+                    :file="poster"
+                    fit="cover"
+                ></k-image-frame>
+            </div>
+            <div @dblclick.stop>
+                <k-writer-input
+                    :inline="true"
+                    :marks="false"
+                    :placeholder="field('title').placeholder"
+                    :value="content.title"
+                    class="k-block-type-audio-title"
+                    @input="update({ title: $event })"></k-writer-input>
+
+                <k-writer-input
+                    :inline="true"
+                    :marks="false"
+                    :placeholder="field('subtitle').placeholder"
+                    :value="content.subtitle"
+                    class="k-block-type-audio-subtitle"
+                    @input="update({ subtitle: $event })"></k-writer-input>
+
+                <k-writer-input
+                    :inline="true"
+                    :marks="false"
+                    :placeholder="field('description').placeholder"
+                    :value="content.description"
+                    class="k-block-type-audio-description"
+                    @input="update({ description: $event })"></k-writer-input>
+
+                <audio
+                    v-if="audioFile"
+                    :key="audioFile.url"
+                    class="k-block-type-audio-element"
+                    controls
+                >
+                    <source :src="audioFile.url" :type="audioFile.mime" />
+                </audio>
+            </div>
+        </div>
     </k-block-figure>
 </template>
+
 <script>
 export default {
-    methods: {
-        focus() {
-            this.$refs.audio.focus();
+    data() {
+        return {
+            audioFile: null
+        };
+    },
+
+    computed: {
+        poster() {
+            return this.content.poster?.[0] ?? null;
+        },
+
+        source() {
+            return this.content.source?.[0] ?? null;
+        }
+    },
+
+    watch: {
+        source: {
+            immediate: true,
+
+            async handler(source, _previous, onCleanup) {
+                this.audioFile = null;
+
+                if (!source?.startsWith("file://")) {
+                    return;
+                }
+
+                let current = true;
+                onCleanup(() => {
+                    current = false;
+                });
+
+                try {
+                    const uuid = source.slice("file://".length);
+                    const file = await this.$api.get(`files/@${encodeURIComponent(uuid)}`);
+
+                    if (current && file.url) {
+                        this.audioFile = file;
+                    }
+                } catch {
+                    // Keep the player hidden if the file is unavailable.
+                }
+            }
         }
     }
 };
 </script>
+
+<style>
+.k-block-type-audio-wrapper {
+    display: flex;
+    background: #020617;
+    color: white;
+}
+
+.k-block-type-audio-poster figure {
+    flex-shrink: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.k-block-type-audio-poster figure img {
+    object-fit: cover !important;
+    object-position: center !important;
+    height: 100%;
+    width: 100%;
+}
+
+
+.k-block-type-audio-title,
+.k-block-type-audio-subtitle {
+    font-size: 1.5rem;
+}
+
+.k-block-type-audio-poster {
+    width: 12rem;
+    margin-right: 1rem;
+    background: #333;
+    flex-shrink: 0;
+}
+
+.k-block-type-audio-poster img {
+    object-fit: cover;
+    object-position: center;
+    height: 100%;
+    width: 100%;
+}
+
+.k-block-type-audio-title {
+    font-weight: 600;
+}
+.k-block-type-audio-subtitle {
+    margin-bottom: 1rem;
+    color: #D5E1FF;
+}
+.k-block-type-audio-description {
+    line-height: 1.5;
+}
+.k-block-type-audio-element {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    height: 2rem;
+}
+</style>

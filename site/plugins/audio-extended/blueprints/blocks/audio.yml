@@ -1,0 +1,9 @@
+name: Audio Extended
+icon: file-audio
+wysiwyg: true
+label: "{{ audio.title }}"
+fields:
+  audio:
+    type: audio
+    showPreview: false
+    required: true
