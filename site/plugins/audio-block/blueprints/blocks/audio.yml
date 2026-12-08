@@ -1,49 +1,7 @@
 name: Audio
 icon: file-audio
-label: "{{ title }}"
+label: "{{ audio.title }}"
 fields:
-  poster:
-    type: filepicker
-    query: page.images.template('poster')
-    uploads: poster
-    multiple: false
+  audio:
+    type: audio
     required: true
-    width: 1/2
-  source:
-    type: filepicker
-    query: page.audio.template('audio')
-    uploads: audio
-    multiple: false
-    required: true
-    width: 1/2
-  title:
-    label: Title
-    type: text
-    placeholder: Title
-    required: true
-  artist:
-    label: Artist
-    type: text
-    placeholder: Artist
-  album:
-    label: Album
-    type: text
-    placeholder: Album
-  description:
-    type: textarea
-    icon: text
-    placeholder: Description
-    buttons: false
-  backgroundcolor:
-    type: color
-    label: Background
-    placeholder: "Hex color, #rgb or #rrggbb"
-    options:
-      "#020617": Midnight
-      "#1F2937": Charcoal
-      "#1E3A8A": Navy
-      "#134E4A": Deep teal
-      "#3B0764": Plum
-      "#4C0519": Burgundy
-    validate: audioBackgroundContrast
-    help: Choose a dark background color with a contrast ratio of at least 4.5:1 against white.

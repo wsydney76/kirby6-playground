@@ -1,0 +1,342 @@
+<template>
+    <k-field :label="label" :help="help" :required="required" :disabled="disabled" class="k-audio-field">
+        <div class="k-audio-field--wrapper" :style="wrapperStyle">
+            <div class="k-audio-field--poster">
+                <k-image-frame
+                    v-if="poster"
+                    v-bind="poster"
+                    :cover="true"
+                ></k-image-frame>
+            </div>
+            <div class="k-audio-field--panel" @dblclick.stop>
+                <k-text-input
+                    :aria-label="field('title').label"
+                    :placeholder="field('title').placeholder"
+                    :disabled="disabled"
+                    :value="content.title"
+                    class="k-audio-field--title"
+                    @input="update({ title: $event })"></k-text-input>
+
+                <k-text-input
+                    :aria-label="field('artist').label"
+                    :placeholder="field('artist').placeholder"
+                    :disabled="disabled"
+                    :value="content.artist"
+                    class="k-audio-field--artist"
+                    @input="update({ artist: $event })"></k-text-input>
+
+                <k-text-input
+                    :aria-label="field('album').label"
+                    :placeholder="field('album').placeholder"
+                    :disabled="disabled"
+                    :value="content.album ?? ''"
+                    class="k-audio-field--album"
+                    @input="update({ album: $event })"></k-text-input>
+
+                <k-textarea-input
+                    :buttons="false"
+                    :placeholder="field('description').placeholder"
+                    :disabled="disabled"
+                    :value="content.description"
+                    class="k-audio-field--description"
+                    @input="update({ description: $event })"></k-textarea-input>
+
+                <audio
+                    v-if="audioFile"
+                    :key="audioFile.url"
+                    aria-label="Audio player"
+                    class="k-audio-field--element"
+                    controls
+                >
+                    <source :src="audioFile.url" :type="audioFile.mime"/>
+                </audio>
+            </div>
+        </div>
+
+        <details class="k-audio-field--fields" @dblclick.stop>
+            <summary>Audio settings</summary>
+            <div class="k-audio-field--field-controls">
+                <k-filepicker-field
+                    v-for="name in ['poster', 'source']"
+                    :key="name"
+                    v-bind="field(name)"
+                    :name="name"
+                    :disabled="disabled || field(name).disabled"
+                    :value="content[name] ?? []"
+                    @input="update({ [name]: $event })"></k-filepicker-field>
+
+                <div>
+                    <k-color-field
+                        :disabled="disabled"
+                        :value="content.backgroundcolor"
+                        :label="field('backgroundcolor').label + ' (choose a dark color)'"
+                        :placeholder="field('backgroundcolor').placeholder"
+                        :options="field('backgroundcolor').options"
+                        :alpha="false"
+                        @input="update({ backgroundcolor: $event })"></k-color-field>
+                    <p
+                        class="k-audio-field--contrast-status"
+                        :class="{ 'k-audio-field--contrast-status-valid': hasSufficientContrast }"
+                        role="status"
+                    >
+                        <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
+                        {{ backgroundColorStatus }}
+                    </p>
+                </div>
+            </div>
+        </details>
+    </k-field>
+</template>
+
+<script>
+export default {
+    props: {
+        disabled: Boolean,
+        endpoints: Object,
+        fields: Object,
+        help: String,
+        label: String,
+        required: Boolean,
+        value: [Array, Object]
+    },
+
+    emits: ["input"],
+
+    data() {
+        return {
+            audioFile: null,
+            poster: null
+        };
+    },
+
+    computed: {
+        content() {
+            return this.value && !Array.isArray(this.value) ? this.value : {};
+        },
+
+        subfields() {
+            return this.$helper.field.subfields(this, this.fields);
+        },
+
+        posterId() {
+            return this.content.poster?.[0];
+        },
+
+        sourceId() {
+            return this.content.source?.[0];
+        },
+
+        isBackgroundColorValid() {
+            const color = this.content.backgroundcolor;
+            return color == null || color === "" || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color);
+        },
+
+        backgroundColorStatus() {
+            if (!this.isBackgroundColorValid) {
+                return "Invalid hex color.";
+            }
+
+            return this.hasSufficientContrast ? "Sufficient contrast" : "Insufficient contrast";
+        },
+
+        hasSufficientContrast() {
+            // implements the WCAG 2.1 / 2.2 Level AA contrast requirement,
+            // which requires a minimum contrast ratio of 4.5:1 for normal-sized text.
+            const color = this.content.backgroundcolor;
+            if (color == null || color === "") {
+                return true;
+            }
+
+            if (!this.isBackgroundColorValid) {
+                return false;
+            }
+
+            const hex = color.slice(1);
+            const channels = hex.length === 3
+                ? [...hex].map(digit => digit.repeat(2))
+                : hex.match(/../g);
+
+            const [red, green, blue] = channels.map(channel => {
+                const srgb = parseInt(channel, 16) / 255;
+                return srgb <= 0.04045
+                    ? srgb / 12.92
+                    : ((srgb + 0.055) / 1.055) ** 2.4;
+            });
+
+            const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+            const contrast = 1.05 / (luminance + 0.05);
+
+            return contrast >= 4.5;
+        },
+
+        wrapperStyle() {
+            const backgroundColor = this.content.backgroundcolor;
+            return {
+                backgroundColor: backgroundColor ? backgroundColor : null,
+                "--audio-player-background": `color-mix(in srgb, ${backgroundColor || "#020617"} 25%, white)`
+            };
+        },
+    },
+
+    watch: {
+        posterId: {
+            immediate: true,
+            async handler(id, _previous, onCleanup) {
+                this.poster = null;
+                const item = await this.loadItem("poster", id, onCleanup);
+                if (item?.url) {
+                    this.poster = { ...item.image, src: item.image?.src || item.url };
+                }
+            }
+        },
+
+        sourceId: {
+            immediate: true,
+            async handler(id, _previous, onCleanup) {
+                this.audioFile = null;
+                const item = await this.loadItem("source", id, onCleanup);
+                if (item?.url) {
+                    this.audioFile = item;
+                }
+            }
+        }
+    },
+
+    methods: {
+        field(name) {
+            return this.subfields[name];
+        },
+
+        update(values) {
+            this.$emit("input", { ...this.content, ...values });
+        },
+
+        async loadItem(name, id, onCleanup) {
+            if (!id) {
+                return;
+            }
+
+            let current = true;
+            onCleanup(() => {
+                current = false;
+            });
+
+            try {
+                const endpoint = this.field(name).endpoints.field;
+                const [item] = await this.$panel.api.get(endpoint + "/items", { items: [id] });
+                return current ? item : null;
+            } catch {
+                // Keep the preview hidden if the file is unavailable.
+            }
+        }
+    }
+};
+</script>
+
+<style>
+.k-audio-field--fields {
+    margin-top: 16px;
+}
+
+.k-audio-field--fields > summary {
+    cursor: pointer;
+}
+
+.k-audio-field--field-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 12px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    padding: 12px;
+    background-color: #F3F7FC;
+
+}
+
+.k-audio-field--contrast-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    color: #a31621;
+    font-size: var(--text-sm);
+}
+
+.k-audio-field--contrast-status-valid {
+    color: #166534;
+}
+
+.k-audio-field--wrapper {
+    display: flex;
+    background: #020617;
+    color: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.k-audio-field--poster {
+    width: 12rem;
+    margin-right: 1rem;
+    background: #333;
+    flex-shrink: 0;
+}
+
+.k-audio-field--panel {
+  padding: 8px 0;
+}
+
+.k-audio-field--title,
+.k-audio-field--artist {
+    font-size: 1.5rem;
+}
+
+.k-audio-field--album {
+    font-size: 18px;
+}
+
+.k-audio-field--poster figure {
+    flex-shrink: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.k-audio-field--poster figure img {
+    object-fit: cover !important;
+    object-position: center !important;
+    height: 100%;
+    width: 100%;
+}
+
+.k-audio-field--title {
+    font-weight: 600;
+}
+
+.k-audio-field--artist,
+.k-audio-field--album {
+    opacity: 85%;
+}
+
+.k-audio-field--description {
+    margin-top: 1rem;
+    line-height: 1.5;
+}
+
+.k-audio-field--element {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background-color: var(--audio-player-background);
+}
+
+.k-audio-field--element::-webkit-media-controls-panel {
+    background-color: var(--audio-player-background);
+}
+
+.k-audio-field .k-audio-field--description textarea {
+    margin-left: 10px;
+    padding-right: 20px;
+}
+</style>
