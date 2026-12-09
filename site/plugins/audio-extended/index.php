@@ -1,6 +1,8 @@
 <?php
 
-require_once __DIR__ . '/AudioField.php';
+F::loadClasses([
+    'AudioField' => 'AudioField.php',
+], __DIR__);
 
 Kirby::plugin(
     name: 'wsydney76/audio-extended',
