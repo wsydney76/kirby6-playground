@@ -1,6 +1,13 @@
 <?php
 
+// WCAG AA compliance
+// The preview uses a higher threshold because some text is rendered at 85% opacity.
+// use 4.5 for pure white text on a dark background, and 6 for white text at 85% opacity on a dark background.
+// increase to 10 for WCAG AAA compliance
+
 return function (?string $value): bool {
+    $requiredContrastRatio = 6;
+
     if ($value === null || $value === '') {
         return true;
     }
@@ -25,5 +32,5 @@ return function (?string $value): bool {
     $luminance = 0.2126 * $red + 0.7152 * $green + 0.0722 * $blue;
 
     // White has a relative luminance of 1.
-    return 1.05 / ($luminance + 0.05) >= 4.5;
+    return 1.05 / ($luminance + 0.05) >= $requiredContrastRatio;
 };

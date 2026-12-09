@@ -113,6 +113,8 @@
 </template>
 
 <script>
+const DEFAULT_BACKGROUND_COLOR = "#020617";
+
 export default {
     props: {
         disabled: Boolean,
@@ -165,25 +167,28 @@ export default {
                 return "Invalid hex color.";
             }
 
-            return this.hasSufficientContrast ? "Sufficient contrast" : "Insufficient contrast";
+            const status = this.hasSufficientContrast ? "Sufficient contrast" : "Insufficient contrast";
+            return `${status} (${this.backgroundContrastRatio.toFixed(2)}:1)`;
         },
 
         hasSufficientContrast() {
-            // implements the WCAG 2.1 / 2.2 Level AA contrast requirement,
-            // which requires a minimum contrast ratio of 4.5:1 for normal-sized text.
-            // Using a higher threshold to account for the fact that some texts have an opacity of 85%
-            // and are therefore less readable on a dark background.
-            const requiredContrast = 10;
-            const color = this.content.backgroundcolor;
-            if (color == null || color === "") {
-                return true;
-            }
+            // WCAG AA compliance
+            // The preview uses a higher threshold because some text is rendered at 85% opacity.
+            // use 4.5 for pure white text on a dark background, and 6 for white text at 85% opacity on a dark background.
+            // increase to 10 for WCAG AAA compliance
+            return this.backgroundContrastRatio >= 6;
+        },
 
+        backgroundColor() {
+            return (this.isBackgroundColorValid && this.content.backgroundcolor) || DEFAULT_BACKGROUND_COLOR;
+        },
+
+        backgroundContrastRatio() {
             if (!this.isBackgroundColorValid) {
-                return false;
+                return null;
             }
 
-            const hex = color.slice(1);
+            const hex = this.backgroundColor.slice(1);
             const channels = hex.length === 3
                 ? [...hex].map(digit => digit.repeat(2))
                 : hex.match(/../g);
@@ -196,16 +201,13 @@ export default {
             });
 
             const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-            const contrast = 1.05 / (luminance + 0.05);
-
-            return contrast >= requiredContrast;
+            return 1.05 / (luminance + 0.05);
         },
 
         wrapperStyle() {
-            const backgroundColor = this.content.backgroundcolor;
             return {
-                backgroundColor: backgroundColor ? backgroundColor : null,
-                "--audio-player-background": `color-mix(in srgb, ${backgroundColor || "#020617"} 25%, white)`
+                backgroundColor: this.backgroundColor,
+                "--audio-player-background": `color-mix(in srgb, ${this.backgroundColor} 25%, white)`
             };
         },
     },
@@ -326,7 +328,6 @@ export default {
 
 .k-audio-field--wrapper {
     display: flex;
-    background: #020617;
     color: white;
     border-radius: 6px;
     overflow: hidden;
