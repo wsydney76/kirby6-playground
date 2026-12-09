@@ -41,7 +41,7 @@ tabs:
 
   complex: kitchensink/tabs/complex
 
-  # custom: kitchensink/tabs/custom
+  custom: kitchensink/tabs/custom
 
   # layout: kitchensink/tabs/layout
 

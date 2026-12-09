@@ -67,12 +67,6 @@ columns:
 
   - width: 1/1
     fields:
-      audioTrack:
-        type: audio
-        label: Standalone Audio
-
-  - width: 1/1
-    fields:
       gap1:
         type: gap
         width: 1/6

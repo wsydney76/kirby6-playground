@@ -50,6 +50,7 @@
     $contact = $content->get('contact')->toObject();
     $addresses = $content->get('addresses')->toStructure();
     $audioTrack = $content->get('audioTrack')->toObject();
+    $audioTrack2 = $content->get('audioTrack2')->toObject();
     $blocks = $content->get('blocksField')->toBlocks();
     $topics = $content->get('topics')->toPages();
 @endphp
@@ -228,14 +229,23 @@
                 @endforeach
             @endif
 
+            @if($blocks->isNotEmpty())
+                <h3>Default Blocks Field</h3>
+                {!! $blocks->toHtml() !!}
+            @endif
+        </section>
+
+        <section>
+            <h2>Custom fields</h2>
+
             @if($audioTrack->get('source')->toFile())
                 <h3>Standalone Audio</h3>
                 <x-audio :track="$audioTrack" />
             @endif
 
-            @if($blocks->isNotEmpty())
-                <h3>Default Blocks Field</h3>
-                {!! $blocks->toHtml() !!}
+            @if($audioTrack2->get('source')->toFile())
+                <h3>Standalone Audio 2</h3>
+                <x-audio :track="$audioTrack2" />
             @endif
         </section>
     </article>

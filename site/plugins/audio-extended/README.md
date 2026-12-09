@@ -15,14 +15,17 @@ fields:
     type: blocks
     fieldsets:
       - text
-      - audio
+      - audioextended
 
   audioTrack:
     label: Standalone Audio
     type: audio
+    # showPreview: false
 ```
 
-If the page already uses a Blocks field, append `audio` to its existing `fieldsets` list or to the list inside one of its groups.
+Add `showPreview: false` to the `audioTrack` field if you want to render the generic fields instead of the Vue preview.
+
+If the page already uses a Blocks field, append `audioextended` to its existing `fieldsets` list or to the list inside one of its groups.
 
 The plugin supplies the [block blueprint](blueprints/blocks/audio.yml), the [shared field definition](blueprints/fields/audio.yml), and the file blueprints used by the pickers. The source picker lists MP3 files on the current page with the [`audio` file template](blueprints/files/audio.yml). The poster picker lists images on that page with the [`poster` file template](blueprints/files/poster.yml), which accepts JPEG, PNG, and WebP. Uploading through a picker applies its file template. Assign these templates to any existing files you want to select.
 

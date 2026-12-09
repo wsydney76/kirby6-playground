@@ -1,8 +1,11 @@
-label: Customized Blocks
+label: Custom Fields
 fields:
-  gap2:
-    type: gap
-    width: 1/6
-  blocksField2:
-    extends: fields/customBlocks
-    width: 2/3
+  audioTrack:
+    type: audio
+    label: Standalone Audio with Vue preview
+    width: 1/2
+  audioTrack2:
+    type: audio
+    label: Standalone Audio without Vue preview
+    showPreview: false
+    width: 1/2
