@@ -8,7 +8,17 @@
             @input="update"></k-fieldset>
         <template v-else>
             <div class="k-audio-field--wrapper" :style="wrapperStyle">
-                <div class="k-audio-field--poster">
+                <!-- Keep the same hit area even when no poster has been selected. -->
+                <div
+                    class="k-audio-field--poster"
+                    :class="{ 'k-audio-field--poster-editable': canEditPoster }"
+                    :role="canEditPoster ? 'button' : undefined"
+                    :tabindex="canEditPoster ? 0 : undefined"
+                    :aria-label="canEditPoster ? 'Choose or upload a poster' : undefined"
+                    @dblclick.stop="openPosterDialog"
+                    @keydown.enter.self.stop.prevent="openPosterDialog"
+                    @keydown.space.self.stop.prevent="openPosterDialog"
+                >
                     <k-image-frame
                         v-if="poster"
                         v-bind="poster"
@@ -65,13 +75,18 @@
                 <summary>Audio settings</summary>
                 <div class="k-audio-field--field-controls">
                     <k-filepicker-field
-                        v-for="name in ['poster', 'source']"
-                        :key="name"
-                        v-bind="field(name)"
-                        :name="name"
-                        :disabled="disabled || field(name).disabled"
-                        :value="content[name] ?? []"
-                        @input="update({ [name]: $event })"></k-filepicker-field>
+                        ref="posterPicker"
+                        v-bind="field('poster')"
+                        name="poster"
+                        :disabled="!canEditPoster"
+                        :value="content.poster ?? []"
+                        @input="update({ poster: $event })"></k-filepicker-field>
+                    <k-filepicker-field
+                        v-bind="field('source')"
+                        name="source"
+                        :disabled="disabled || field('source').disabled"
+                        :value="content.source ?? []"
+                        @input="update({ source: $event })"></k-filepicker-field>
 
                     <div>
                         <k-color-field
@@ -130,6 +145,10 @@ export default {
 
         posterId() {
             return this.showPreview ? this.content.poster?.[0] : undefined;
+        },
+
+        canEditPoster() {
+            return !this.disabled && !this.field("poster").disabled;
         },
 
         sourceId() {
@@ -221,6 +240,26 @@ export default {
             return this.subfields[name];
         },
 
+        openPosterDialog() {
+            if (!this.canEditPoster) {
+                return;
+            }
+
+            // Read the live value when returning from Kirby's selection or upload dialog.
+            this.$panel.dialog.open({
+                component: "k-audio-poster-dialog",
+                props: {
+                    field: this.field("poster"),
+                    getPoster: () => this.content.poster ?? [],
+                    getPicker: () => this.$refs.posterPicker,
+                    setPoster: poster => this.update({ poster })
+                },
+                on: {
+                    submit: () => this.$panel.dialog.close()
+                }
+            });
+        },
+
         update(values) {
             this.$emit("input", { ...this.content, ...values });
         },
@@ -295,6 +334,15 @@ export default {
     margin-right: 1rem;
     background: #333;
     flex-shrink: 0;
+}
+
+.k-audio-field--poster-editable {
+    cursor: pointer;
+}
+
+.k-audio-field--poster-editable:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
 }
 
 .k-audio-field--panel {

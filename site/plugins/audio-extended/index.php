@@ -7,6 +7,7 @@ Kirby::plugin('wsydney76/audio-extended', [
         'blocks/audioextended' => __DIR__ . '/blueprints/blocks/audio.yml',
         'fields/audio' => __DIR__ . '/blueprints/fields/audio.yml',
         'files/audio'  => __DIR__ . '/blueprints/files/audio.yml',
+        // The poster picker uses this blueprint to validate uploads and list eligible images.
         'files/poster' => __DIR__ . '/blueprints/files/poster.yml',
     ],
     'fields' => [
