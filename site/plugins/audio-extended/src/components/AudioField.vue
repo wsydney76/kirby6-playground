@@ -171,6 +171,9 @@ export default {
         hasSufficientContrast() {
             // implements the WCAG 2.1 / 2.2 Level AA contrast requirement,
             // which requires a minimum contrast ratio of 4.5:1 for normal-sized text.
+            // Using a higher threshold to account for the fact that some texts have an opacity of 85%
+            // and are therefore less readable on a dark background.
+            const requiredContrast = 10;
             const color = this.content.backgroundcolor;
             if (color == null || color === "") {
                 return true;
@@ -195,7 +198,7 @@ export default {
             const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
             const contrast = 1.05 / (luminance + 0.05);
 
-            return contrast >= 4.5;
+            return contrast >= requiredContrast;
         },
 
         wrapperStyle() {
