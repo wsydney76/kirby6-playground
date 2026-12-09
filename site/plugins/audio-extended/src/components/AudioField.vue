@@ -99,10 +99,10 @@
                             @input="update({ backgroundcolor: $event })"></k-color-field>
                         <p
                             class="k-audio-field--contrast-status"
-                            :class="{ 'k-audio-field--contrast-status-valid': hasSufficientContrast }"
+                            :class="{ 'k-audio-field--contrast-status-valid': contrastLevel }"
                             role="status"
                         >
-                            <k-icon :type="hasSufficientContrast ? 'check' : 'alert'" aria-hidden="true"></k-icon>
+                            <k-icon :type="contrastLevel ? 'check' : 'alert'" aria-hidden="true"></k-icon>
                             {{ backgroundColorStatus }}
                         </p>
                     </div>
@@ -117,6 +117,8 @@ const DEFAULT_BACKGROUND_COLOR = "#020617";
 
 export default {
     props: {
+        contrastThresholdAA: { type: Number, default: 6 },
+        contrastThresholdAAA: { type: Number, default: 10 },
         disabled: Boolean,
         endpoints: Object,
         fields: Object,
@@ -167,16 +169,24 @@ export default {
                 return "Invalid hex color.";
             }
 
-            const status = this.hasSufficientContrast ? "Sufficient contrast" : "Insufficient contrast";
+            const status = this.contrastLevel
+                ? `Sufficient for ${this.contrastLevel}`
+                : "Insufficient contrast";
             return `${status} (${this.backgroundContrastRatio.toFixed(2)}:1)`;
         },
 
-        hasSufficientContrast() {
-            // WCAG AA compliance
-            // The preview uses a higher threshold because some text is rendered at 85% opacity.
-            // use 4.5 for pure white text on a dark background, and 6 for white text at 85% opacity on a dark background.
-            // increase to 10 for WCAG AAA compliance
-            return this.backgroundContrastRatio >= 6;
+        contrastLevel() {
+            const ratio = this.backgroundContrastRatio;
+            if (ratio === null) {
+                return null;
+            }
+
+            // Use the unrounded ratio and check AAA first so the status shows the highest level met.
+            if (ratio >= this.contrastThresholdAAA) {
+                return "AAA";
+            }
+
+            return ratio >= this.contrastThresholdAA ? "AA" : null;
         },
 
         backgroundColor() {
