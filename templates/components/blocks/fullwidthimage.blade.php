@@ -13,7 +13,7 @@
         }
 
         $tag = $block->tag()->value();
-        $tag = in_array($tag, ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'], true) ? $tag : 'div';
+        $tag = in_array($tag, ['h2', 'h3', 'div'], true) ? $tag : 'div';
     @endphp
 
     <div {{ $attributes->class(['relative full-width']) }}>
@@ -21,7 +21,14 @@
 
         @if($block->caption()->isNotEmpty())
             <div @class(['absolute not-prose inset-0 flex justify-center items-center', 'bg-black/30' => $block->darken()->toBool()])>
-                <{{ $tag }} class="text-white font-semibold text-2xl lg:text-5xl tracking-wider">{{ $block->caption() }}</{{ $tag }}>
+                {{-- Avoid PhpStorm syntax error when using <{{ $tag }}...  --}}
+                @if($tag === 'h2')
+                    <h2 class="text-white font-semibold text-2xl lg:text-5xl tracking-wider">{{ $block->caption() }}</h2>
+                @elseif($tag === 'h3')
+                    <h3 class="text-white font-semibold text-2xl lg:text-5xl tracking-wider">{{ $block->caption() }}</h3>
+                @else
+                    <div class="text-white font-semibold text-2xl lg:text-5xl tracking-wider">{{ $block->caption() }}</div>
+                @endif
             </div>
         @endif
 
