@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "dev": "kirbyup dev src/index.js",
+    "watch": "kirbyup src/index.js --watch",
+    "build": "kirbyup src/index.js"
+  }
+}
