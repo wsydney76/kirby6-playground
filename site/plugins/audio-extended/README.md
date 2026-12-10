@@ -1,6 +1,6 @@
 # Audio block and field
 
-The plugin registers an `audio` block for Kirby's Blocks field and an `audio` field for pages that need a standalone player. Both store the same track data and can share a frontend renderer.
+The plugin registers an `audioextended` block for Kirby's Blocks field and an `audio` field for pages that need a standalone player. Both store the same track data and can share a frontend renderer.
 
 ## Blueprint setup
 
