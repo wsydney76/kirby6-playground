@@ -15,6 +15,19 @@ fields:
     help:
       en: This image will be expanded to fill the full width of the screen.
       de: Dieses Bild wird über die gesamte Breite des Bildschirms erweitert.
+  heightpercent:
+    type: range
+    label:
+      en: Image height
+      de: Bildhöhe
+    min: 15
+    max: 60
+    step: 5
+    default: 15
+    after: "%"
+    help:
+      en: Height as a percentage of the image width.
+      de: Höhe in Prozent der Bildbreite.
   caption:
     extends: fields/text
     label:

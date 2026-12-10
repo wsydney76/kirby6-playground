@@ -8,7 +8,7 @@
             @open="showSettings"
         >
             <span class="fullwidthimage-preview">
-                <k-image-frame :file="image" cover ratio="20/3"></k-image-frame>
+                <k-image-frame :file="image" cover :ratio="`100/${heightPercent}`"></k-image-frame>
 
                 <component
                     :is="captionTag"
@@ -37,7 +37,7 @@
                 class="fullwidthimage-settings-fields"
                 :disabled="disabled"
                 :fields="settingsFields"
-                :value="{ ...content, darken }"
+                :value="{ ...content, darken, heightpercent: heightPercent }"
                 @input="update"
             ></k-fieldset>
         </details>
@@ -74,10 +74,17 @@ export default {
 
         settingsFields() {
             return {
-                image: { ...this.field("image"), width: "1/3", layout: "list" },
-                darken: { ...this.field("darken"), width: "1/3" },
-                tag: { ...this.field("tag"), width: "1/3" }
+                image: { ...this.field("image"), width: "1/2", layout: "list" },
+                heightpercent: { ...this.field("heightpercent"), width: "1/2" },
+                darken: { ...this.field("darken"), width: "1/2" },
+                tag: { ...this.field("tag"), width: "1/2" }
             };
+        },
+
+        heightPercent() {
+            const { min, max, default: defaultHeight } = this.field("heightpercent");
+            const height = Number(this.content.heightpercent || defaultHeight);
+            return Number.isFinite(height) ? Math.min(max, Math.max(min, height)) : defaultHeight;
         },
 
         darken() {

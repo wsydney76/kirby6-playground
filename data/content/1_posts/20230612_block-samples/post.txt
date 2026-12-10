@@ -214,6 +214,7 @@ Bodycontent:
             "image": [
                 "file://3hg7wbpWBpZrdLIQ"
             ],
+            "heightpercent": 15,
             "caption": "A Full Width Image",
             "darken": "true",
             "tag": "div"
@@ -278,7 +279,7 @@ Bodycontent:
 
 ----
 
-Featuredimage: - file://LwDl9U0LGSdL48dR
+Featuredimage: - 'file://LwDl9U0LGSdL48dR'
 
 ----
 
@@ -286,7 +287,7 @@ Subheading: Just a demo for all block types
 
 ----
 
-Author: - user://3f6MDCar
+Author: - 'user://3f6MDCar'
 
 ----
 
@@ -294,7 +295,7 @@ Date: 2023-06-12 09:30:00
 
 ----
 
-Topics: - page://vZl9MFOeAQhXo8PA
+Topics: - 'page://vZl9MFOeAQhXo8PA'
 
 ----
 
