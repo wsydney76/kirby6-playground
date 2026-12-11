@@ -19,6 +19,15 @@ return [
     // Enable debug mode in dev environment
     'debug' => $isDev,
 
+    'routes' => [
+        [
+            'pattern' => 'admin',
+            'action' => function () {
+                return Kirby\Cms\Response::redirect('panel');
+            },
+        ],
+    ],
+
 //    Enable page cache in production
 //    'cache' => [
 //        'pages' => [
