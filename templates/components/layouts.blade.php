@@ -4,7 +4,7 @@
     @foreach($layouts as $layout)
         <section class="grid grid-cols-1 gap-8 lg:grid-cols-12 {{ $layout->attrs()->class() }}">
             @foreach($layout->columns() as $column)
-                <div class="layout-column lg:col-span-{{ $column->span() }} prose prose-lg max-w-none">
+                <div class="layout-column lg:col-span-{{ $column->span() }} prose prose-lg max-w-none [&>*:first-child]:mt-0! [&>*:last-child]:mb-0!">
                     @php
                         $blocks = $column->blocks()->values();
                     @endphp

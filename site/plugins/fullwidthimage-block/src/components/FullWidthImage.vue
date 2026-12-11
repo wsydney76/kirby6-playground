@@ -1,38 +1,53 @@
 <template>
     <div>
-        <k-block-figure
-            :disabled="disabled"
-            :is-empty="!image"
-            :empty-text="$t('field.blocks.image.placeholder')"
-            empty-icon="image"
-            @open="showSettings"
-        >
-            <span class="fullwidthimage-preview">
-                <k-image-frame :file="image" cover :ratio="`100/${heightPercent}`"></k-image-frame>
+        <div class="fullwidthimage-figure">
+            <k-block-figure
+                :disabled="disabled"
+                :is-empty="!image"
+                :empty-text="$t('field.blocks.image.placeholder')"
+                empty-icon="image"
+                @open="showSettings"
+            >
+                <span class="fullwidthimage-preview">
+                    <k-image-frame :file="image" cover :ratio="`100/${heightPercent}`"></k-image-frame>
 
-                <component
-                    :is="captionTag"
-                    class="fullwidthimage-caption"
-                    :class="{ 'fullwidthimage-caption-darkened': darken && content.caption }"
-                >
-                    <input
-                        v-model="caption"
-                        type="text"
-                        class="fullwidthimage-caption-input"
-                        :aria-label="field('caption').label"
-                        :placeholder="disabled ? '' : field('caption').placeholder"
-                        :disabled="disabled"
-                        @dblclick.stop
-                        @keydown.stop
-                    />
-                </component>
+                    <component
+                        :is="captionTag"
+                        class="fullwidthimage-caption"
+                        :class="{ 'fullwidthimage-caption-darkened': darken && content.caption }"
+                    >
+                        <input
+                            v-model="caption"
+                            type="text"
+                            class="fullwidthimage-caption-input"
+                            :aria-label="field('caption').label"
+                            :placeholder="disabled ? '' : field('caption').placeholder"
+                            :disabled="disabled"
+                            @dblclick.stop
+                            @keydown.stop
+                        />
+                    </component>
 
-                <span v-if="copyright" class="fullwidthimage-credit">Photo: {{ copyright }}</span>
-            </span>
-        </k-block-figure>
+                    <span v-if="copyright" class="fullwidthimage-credit">Photo: {{ copyright }}</span>
+                </span>
+            </k-block-figure>
+            <button
+                v-if="!disabled"
+                ref="settingsButton"
+                type="button"
+                class="fullwidthimage-edit"
+                :aria-label="$t('settings')"
+                :aria-expanded="settingsOpen"
+                :title="$t('settings')"
+                @click.stop="settingsOpen = !settingsOpen"
+                @dblclick.stop
+                @keydown.stop
+            >
+                <k-icon type="edit"></k-icon>
+            </button>
+        </div>
 
-        <details ref="settings" class="fullwidthimage-settings" @dblclick.stop>
-            <summary>{{ $t('settings') }}</summary>
+        <div v-if="settingsOpen && !disabled" class="fullwidthimage-settings" @dblclick.stop>
             <k-fieldset
                 class="fullwidthimage-settings-fields"
                 :disabled="disabled"
@@ -40,7 +55,7 @@
                 :value="{ ...content, darken, heightpercent: heightPercent }"
                 @input="update"
             ></k-fieldset>
-        </details>
+        </div>
     </div>
 </template>
 
@@ -48,7 +63,8 @@
 export default {
     data() {
         return {
-            copyright: ""
+            copyright: "",
+            settingsOpen: false
         };
     },
 
@@ -96,9 +112,8 @@ export default {
         showSettings() {
             if (this.disabled) return;
 
-            const settings = this.$refs.settings;
-            settings.open = true;
-            settings.firstElementChild.focus();
+            this.settingsOpen = true;
+            this.$refs.settingsButton?.focus();
         }
     },
 
@@ -137,6 +152,29 @@ export default {
 </script>
 
 <style>
+.k-block-type-fullwidthimage .fullwidthimage-figure {
+    position: relative;
+}
+
+.k-block-type-fullwidthimage .fullwidthimage-edit {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--rounded);
+    background: var(--color-gray-900);
+    color: white;
+    cursor: pointer;
+}
+
+.k-block-type-fullwidthimage .fullwidthimage-edit:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
 .k-block-type-fullwidthimage .fullwidthimage-preview {
     position: relative;
     display: block;
@@ -194,12 +232,7 @@ export default {
     margin-top: 0.75rem;
 }
 
-.k-block-type-fullwidthimage .fullwidthimage-settings > summary {
-    cursor: pointer;
-}
-
 .k-block-type-fullwidthimage .fullwidthimage-settings-fields {
-    margin-top: 0.75rem;
     padding: 0.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--rounded);

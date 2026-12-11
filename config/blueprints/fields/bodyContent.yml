@@ -46,6 +46,7 @@ fieldsets:
       - code
       - columns
       - fullwidthimage
+      - cta
   experiments:
     label:
       en: Experiments

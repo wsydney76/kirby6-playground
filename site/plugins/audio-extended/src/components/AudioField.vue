@@ -25,7 +25,11 @@
                         :cover="true"
                     ></k-image-frame>
                 </div>
-                <div class="k-audio-field--panel" @dblclick.stop>
+                <div
+                    class="k-audio-field--panel"
+                    :class="{ 'k-audio-field--panel-editable': !disabled }"
+                    @dblclick.stop
+                >
                     <k-text-input
                         ref="title"
                         :aria-label="field('title').label"
@@ -69,10 +73,22 @@
                         <source :src="audioFile.url" :type="audioFile.mime"/>
                     </audio>
                 </div>
+                <button
+                    v-if="!disabled"
+                    type="button"
+                    class="k-audio-field--edit"
+                    aria-label="Audio settings"
+                    :aria-expanded="settingsOpen"
+                    title="Audio settings"
+                    @click.stop="settingsOpen = !settingsOpen"
+                    @dblclick.stop
+                    @keydown.stop
+                >
+                    <k-icon type="edit" />
+                </button>
             </div>
 
-            <details class="k-audio-field--fields" @dblclick.stop>
-                <summary>Audio settings</summary>
+            <div v-show="settingsOpen && !disabled" class="k-audio-field--fields" @dblclick.stop>
                 <div class="k-audio-field--field-controls">
                     <k-filepicker-field
                         ref="posterPicker"
@@ -107,7 +123,7 @@
                         </p>
                     </div>
                 </div>
-            </details>
+            </div>
         </template>
     </k-field>
 </template>
@@ -134,7 +150,8 @@ export default {
     data() {
         return {
             audioFile: null,
-            poster: null
+            poster: null,
+            settingsOpen: false
         };
     },
 
@@ -306,10 +323,6 @@ export default {
     margin-top: 16px;
 }
 
-.k-audio-field--fields > summary {
-    cursor: pointer;
-}
-
 .k-audio-field--field-controls {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
@@ -337,10 +350,34 @@ export default {
 }
 
 .k-audio-field--wrapper {
+    position: relative;
     display: flex;
     color: white;
     border-radius: 6px;
     overflow: hidden;
+}
+
+.k-audio-field--edit {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--rounded);
+    background: var(--color-gray-900);
+    color: white;
+    cursor: pointer;
+}
+
+.k-audio-field--edit:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+}
+
+.k-audio-field--panel-editable {
+    padding-inline-end: 3rem;
 }
 
 .k-audio-field--poster {
