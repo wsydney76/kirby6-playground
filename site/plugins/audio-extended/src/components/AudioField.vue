@@ -89,7 +89,7 @@
             </div>
 
             <div v-show="settingsOpen && !disabled" class="k-audio-field--fields" @dblclick.stop>
-                <div class="k-audio-field--field-controls">
+                <div ref="settingsFields" class="k-audio-field--field-controls">
                     <k-filepicker-field
                         ref="posterPicker"
                         v-bind="field('poster')"
@@ -240,6 +240,16 @@ export default {
     },
 
     watch: {
+        settingsOpen: {
+            flush: "post",
+            handler(open) {
+                const fields = this.$refs.settingsFields;
+                if (open && !this.disabled && fields) {
+                    Array.from(fields.children).some(field => this.$helper.focus(field));
+                }
+            }
+        },
+
         posterId: {
             immediate: true,
             async handler(id, _previous, onCleanup) {
