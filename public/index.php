@@ -20,7 +20,7 @@ echo new Kirby([
         'config' => $config = $base . '/config',
         'blueprints' => $config . '/blueprints',
         'site' => $base . '/site',
-        'templates' => $base . '/templates',
+        'templates' => $base . '/resources/views',
         'storage' => $storage = $base . '/storage',
         'cache' => $storage . '/cache',
         'sessions' => $storage . '/sessions',
