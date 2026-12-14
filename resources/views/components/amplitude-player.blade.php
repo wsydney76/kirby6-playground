@@ -19,7 +19,6 @@
         value="0"
         step="0.1"
         aria-label="Seek {{ $track->get('title')->value() }}"
-        disabled
     />
     <span class="text-sm" data-audio-duration>—</span>
 
