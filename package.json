@@ -1,44 +1,43 @@
 {
-  "name": "kirby6-playground",
-  "version": "4.0.0",
-  "description": "Kirby 6 Playground",
-  "type": "module",
-  "main": "index.js",
-  "scripts": {
-    "dev": "NODE_ENV=development vite --mode development",
-    "build": "NODE_ENV=production vite build --mode production",
-    "prettier-templates": "npx prettier --write templates/**/*.twig",
-    "prettier-modules": "npx prettier --write modules/**/*.{php,twig}"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/wsydney76/kirby4-playground.git"
-  },
-  "keywords": [],
-  "author": "wsydney76",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/wsydney76/kirby4-playground/issues"
-  },
-  "homepage": "https://github.com/wsydney76/kirby4-playground#readme",
-  "devDependencies": {
-    "@prettier/plugin-php": "^0.24.0",
-    "@tailwindcss/typography": "^0.5.4",
-    "@tailwindcss/vite": "^4.1.10",
-    "kirbyup": "^4.0.0",
-    "prettier": "^3.6.2",
-    "prettier-plugin-blade": "^2.1.21",
-    "prettier-plugin-tailwindcss": "^0.6.14",
-    "tailwindcss": "^4.1.10",
-    "vite-plugin-compression": "^0.5.1"
-  },
-  "allowScripts": {
-    "@parcel/watcher@2.6.0": true
-  },
-  "dependencies": {
-    "@alpinejs/focus": "^3.17.6",
-    "alpinejs": "^3.17.6",
-    "vite": "^8.4.3",
-    "vite-plugin-kirby": "^6.0.0"
-  }
+    "name": "kirby6-playground",
+    "version": "4.0.0",
+    "description": "Kirby 6 Playground",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "dev": "NODE_ENV=development vite --mode development",
+        "build": "NODE_ENV=production vite build --mode production",
+        "prettier-templates": "npx prettier --write resources/views/**/*.blade.php"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/wsydney76/kirby4-playground.git"
+    },
+    "keywords": [],
+    "author": "wsydney76",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/wsydney76/kirby4-playground/issues"
+    },
+    "homepage": "https://github.com/wsydney76/kirby4-playground#readme",
+    "devDependencies": {
+        "@prettier/plugin-php": "^0.24.0",
+        "@tailwindcss/typography": "^0.5.4",
+        "@tailwindcss/vite": "^4.1.10",
+        "kirbyup": "^4.0.0",
+        "prettier": "^3.6.2",
+        "prettier-plugin-blade": "^2.1.21",
+        "prettier-plugin-tailwindcss": "^0.6.14",
+        "tailwindcss": "^4.1.10",
+        "vite-plugin-compression": "^0.5.1"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true
+    },
+    "dependencies": {
+        "@alpinejs/focus": "^3.17.6",
+        "alpinejs": "^3.17.6",
+        "vite": "^8.4.3",
+        "vite-plugin-kirby": "^6.0.0"
+    }
 }

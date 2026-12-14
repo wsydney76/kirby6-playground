@@ -1,7 +1,7 @@
 {
   "plugins": [
     "@prettier/plugin-php",
-    "@zackad/prettier-plugin-twig",
+    "prettier-plugin-blade",
     "prettier-plugin-tailwindcss"
   ],
   "singleQuote": true,
@@ -9,13 +9,5 @@
   "printWidth": 100,
   "semi": true,
   "trailingComma": "es5",
-  "twigOutputEndblockName": true,
-  "twigAlwaysBreakObjects": false,
-  "twigMultiTags": [
-    "nav,endnav",
-    "switch,case,default,endswitch",
-    "ifchildren,endifchildren",
-    "cache,endcache"
-  ],
   "tailwindStylesheet": "./resources/css/app.css"
 }
