@@ -58,23 +58,6 @@ Bodycontent:
         "id": "e5b12542-67c7-462a-83d6-2bab455785ee",
         "isHidden": false,
         "type": "audioextended"
-    },
-    {
-        "content": {
-            "text": "<p>Multiple audios on one page require a bit of JavaScript to ensure that only one song is played at a time.</p>"
-        },
-        "id": "9d0bcf4f-2e09-4b50-a353-2a0ddaed7d55",
-        "isHidden": false,
-        "type": "text"
-    },
-    {
-        "content": {
-            "code": "document.addEventListener('play', (e) => {\n    document.querySelectorAll('audio').forEach((audio) => {\n        if (audio !== e.target) audio.pause();\n    });\n}, true);",
-            "language": "js"
-        },
-        "id": "8c50e85c-480b-4e14-bb2f-086e7caa4677",
-        "isHidden": false,
-        "type": "code"
     }
 ]
 

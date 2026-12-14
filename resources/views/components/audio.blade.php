@@ -36,37 +36,8 @@
                     <x-nl2br :text="$track->get('description')" />
                 </div>
 
-                <audio
-                    class="mt-8 h-8 max-w-full rounded-full bg-(--audio-player-background) sm:max-w-none [&::-webkit-media-controls-panel]:bg-(--audio-player-background)"
-                    style="
-                        --audio-player-background: color-mix(
-                            in srgb,
-                            {{ $track->get('backgroundcolor')->or('#020617')->esc() }} 25%,
-                            white
-                        );
-                    "
-                    controls
-                >
-                    <source src="{{ $file->url() }}" type="{{ $file->mime() }}" />
-                    Your browser does not support the
-                    <code>audio</code>
-                    element.
-                </audio>
+                <x-amplitude-player :file="$file" :track="$track" />
             </div>
         </div>
     </div>
 @endif
-
-@pushOnce('scripts')
-    <script>
-        document.addEventListener(
-            'play',
-            (e) => {
-                document.querySelectorAll('audio').forEach((audio) => {
-                    if (audio !== e.target) audio.pause();
-                });
-            },
-            true
-        );
-    </script>
-@endpushOnce

@@ -1,16 +1,17 @@
 import '@css/app.css';
 
-import Alpine from 'alpinejs'
-import focus from '@alpinejs/focus'
+import Alpine from 'alpinejs';
+import focus from '@alpinejs/focus';
+import './audio.js';
 
 // Accept Hot Module Replaycement (HMR) as per: https://vitejs.dev/guide/api-hmr.html
 if (import.meta.hot) {
     import.meta.hot.accept(() => {
-        console.log("HMR")
+        console.log('HMR');
     });
 }
 
-Alpine.plugin(focus)
+Alpine.plugin(focus);
 
-window.Alpine = Alpine
-Alpine.start()
+window.Alpine = Alpine;
+Alpine.start();

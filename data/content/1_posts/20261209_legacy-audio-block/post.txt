@@ -79,7 +79,7 @@ Bodycontent:
     },
     {
         "content": {
-            "text": "<ul><li>Can be used as block or as standalone field</li><li>Dedicated field for artist and album</li><li>Upload/select image and audio file from the field preview, without opening a drawer</li><li>Customizable background color, with validation for insufficient contrast or invalid hex color</li></ul>"
+            "text": "<ul><li>Can be used as block or as standalone field</li><li>Dedicated field for artist and album</li><li>Upload/select image and audio file from the field preview, without opening a drawer</li><li>Customizable background color, with validation for insufficient contrast or invalid hex color</li><li>Uses Amplitude JS player on the frontend for improved styling</li></ul>"
         },
         "id": "cbcd8548-783e-4023-bb10-3d7a3cdb1f35",
         "isHidden": false,

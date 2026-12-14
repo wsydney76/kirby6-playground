@@ -19,6 +19,7 @@ Extended version of the Kirby 4 Tutorial.
 * Added frontend demo pages for kitchensinks.
 * Updated to use a Vite build process for frontend assets. See `package.json` for available commands.
 * Added Alpine JS and Prettier.
+* Added Amplitude JS for audio player.
 
 Thanks to the girls!
 
