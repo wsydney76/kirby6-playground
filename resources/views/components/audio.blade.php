@@ -36,7 +36,7 @@
                     <x-nl2br :text="$track->get('description')" />
                 </div>
 
-                <x-amplitude-player :file="$file" :track="$track" />
+                <x-audio-player :file="$file" :track="$track" />
             </div>
         </div>
     </div>

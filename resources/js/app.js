@@ -2,7 +2,8 @@ import '@css/app.css';
 
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
-import './audio.js';
+import './audio/audio-playlist.js';
+import './audio/audio-player.js';
 
 // Accept Hot Module Replaycement (HMR) as per: https://vitejs.dev/guide/api-hmr.html
 if (import.meta.hot) {
