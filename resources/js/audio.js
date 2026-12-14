@@ -1,5 +1,12 @@
 import Amplitude from 'amplitudejs';
 
+/*
+ * Each player maps to a song index in one shared Amplitude instance.
+ * Amplitude loads metadata for the active track, so a temporary audio element
+ * reads each track's duration independently and releases its source afterward.
+ * Seeking is enabled only for the active track once it has a finite duration.
+ * Starting Amplitude playback also pauses any native audio players on the page.
+ */
 function loadDuration(url, label) {
     const audio = new Audio();
     audio.preload = 'metadata';
