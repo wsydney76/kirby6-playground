@@ -20,9 +20,9 @@
         'xl' => 'max-w-(--breakpoint-xl) mx-auto',
     ];
 @endphp
-<!DOCTYPE html>
+        <!DOCTYPE html>
 <html {{ $attributes->merge(['lang' => 'en', 'dir' => 'ltr', 'style' => 'overflow-y: scroll;']) }}>
-<x-layouts.head :title="$title" :site-title="$site->title()" />
+<x-layouts.head :title="$title" :site-title="$site->title()"/>
 
 @isset($body)
     {{ $body }}
@@ -34,12 +34,12 @@
         <a href="#content" class="sr-only focus:not-sr-only">Jump to content</a>
 
         <header class="mb-8 max-w-(--breakpoint-xl) mx-auto">
-            <x-layouts.nav :site="$site" :nav-pages="$pages->listed()" />
+            <x-layouts.nav :site="$site" :nav-pages="$pages->listed()"/>
 
             @isset($featured)
                 {{ $featured }}
             @elseif($featuredImage)
-                <x-featured-image :image="$featuredImage" />
+                <x-featured-image :image="$featuredImage"/>
             @endisset
         </header>
     @endisset
@@ -62,7 +62,7 @@
             @if($slot->isNotEmpty())
                 {{ $slot }}
             @else
-                <x-page.blocks :page="$page" />
+                <x-page.blocks :page="$page"/>
             @endif
         </main>
     @endisset
@@ -72,14 +72,16 @@
     @else
         @if($pageNav)
             <div class="max-w-(--breakpoint-xl) mx-auto">
-                <x-page.nav :prev="$prev" :next="$next" />
+                <x-page.nav :prev="$prev" :next="$next"/>
             </div>
         @endif
 
-        <x-layouts.footer :site="$site" :page="$page" />
+        <x-layouts.footer :site="$site" :page="$page"/>
     @endisset
 
     @stack('scripts')
+
+        <?= vite()->js('resources/js/app.js') ?>
     </body>
 @endisset
 </html>
