@@ -17,6 +17,8 @@ Extended version of the Kirby 4 Tutorial.
 * Added KIRBY_CONTENT_SALT and KIRBY_COOKIE_KEY random strings to .env. Update them to your own values for security.
 * Dropped installation script.
 * Added frontend demo pages for kitchensinks.
+* Updated to use a Vite build process for frontend assets. See `package.json` for available commands.
+* Added Alpine JS and Prettier.
 
 Thanks to the girls!
 
