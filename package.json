@@ -7,7 +7,7 @@
     "scripts": {
         "dev": "NODE_ENV=development vite --mode development",
         "build": "NODE_ENV=production vite build --mode production",
-        "prettier-templates": "npx prettier --write resources/views/**/*.blade.php"
+        "prettier-templates": "npx prettier --write \"resources/**/*.blade.php\""
     },
     "repository": {
         "type": "git",

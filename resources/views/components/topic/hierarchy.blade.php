@@ -1,4 +1,6 @@
-@props(['topic'])
+@props([
+    'topic',
+])
 
 @php
     $parent = $topic->parent();
@@ -7,15 +9,15 @@
 @endphp
 
 <div {{ $attributes->class(['flex items-center space-x-4 rtl:space-x-reverse']) }}>
-    @if($hasParentTopic || $children)
-        @if($hasParentTopic)
+    @if ($hasParentTopic || $children)
+        @if ($hasParentTopic)
             <x-page.buttons :items="[$parent]" />
             <div>&gt;</div>
         @endif
 
-        <div class="font-semibold text-xl">{{ $topic->title() }}</div>
+        <div class="text-xl font-semibold">{{ $topic->title() }}</div>
 
-        @if($children)
+        @if ($children)
             <div>&gt;</div>
             <x-page.buttons :items="$children" />
         @endif

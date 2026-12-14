@@ -1,4 +1,6 @@
-@props(['data'])
+@props([
+    'data',
+])
 
 @php
     $block = $data['block'];
@@ -7,4 +9,6 @@
     $id = \Kirby\Toolkit\Str::kebab($block->text()->toString());
 @endphp
 
-<{{ $level }} {{ $attributes->merge(['id' => $id]) }}>{!! $block->text()->inline() !!}</{{ $level }}>
+<{{ $level }} {{ $attributes->merge(['id' => $id]) }}>
+    {!! $block->text()->inline() !!}
+</{{ $level }}>

@@ -1,4 +1,10 @@
-@props(['image', 'transform' => [], 'srcset' => null, 'loading' => 'lazy', 'mode' => 'crop'])
+@props([
+    'image',
+    'transform' => [],
+    'srcset' => null,
+    'loading' => 'lazy',
+    'mode' => 'crop',
+])
 
 @php
     $thumbnail = match (true) {
@@ -8,11 +14,15 @@
     };
 @endphp
 
-<img {{ $attributes->merge([
-    'src' => $thumbnail->url(),
-    'alt' => $image->alt()->value() ?? '',
-    'width' => $thumbnail->width(),
-    'height' => $thumbnail->height(),
-    'srcset' => $srcset ? $image->srcset($srcset) : null,
-    'loading' => $loading,
-]) }}>
+<img
+    {{
+        $attributes->merge([
+            'src' => $thumbnail->url(),
+            'alt' => $image->alt()->value() ?? '',
+            'width' => $thumbnail->width(),
+            'height' => $thumbnail->height(),
+            'srcset' => $srcset ? $image->srcset($srcset) : null,
+            'loading' => $loading,
+        ])
+    }}
+/>

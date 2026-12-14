@@ -8,12 +8,12 @@
 
     <div class="prose prose-lg">
         <ul>
-            @foreach($topics as $topic)
+            @foreach ($topics as $topic)
                 <li>
                     <a href="{{ $topic->url() }}">{{ $topic->title() }}</a>
-                    @if($topic->hasChildren())
+                    @if ($topic->hasChildren())
                         <ul>
-                            @foreach($topic->children() as $child)
+                            @foreach ($topic->children() as $child)
                                 <li><a href="{{ $child->url() }}">{{ $child->title() }}</a></li>
                             @endforeach
                         </ul>

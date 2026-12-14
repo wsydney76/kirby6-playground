@@ -1,13 +1,15 @@
-@props(['data'])
+@props([
+    'data',
+])
 
 @php
     $block = $data['block'];
 @endphp
 
-@if($attributes->isNotEmpty())
+@if ($attributes->isNotEmpty())
     <div {{ $attributes }}>
-@endif
-{!! markdown($block->text()->value(), ['safe' => true]) !!}
-@if($attributes->isNotEmpty())
+        {!! markdown($block->text()->value(), ['safe' => true]) !!}
     </div>
+@else
+    {!! markdown($block->text()->value(), ['safe' => true]) !!}
 @endif

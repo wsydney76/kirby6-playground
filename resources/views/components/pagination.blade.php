@@ -1,8 +1,8 @@
 @props(['pagination' => null])
 
-@if($pagination?->hasPages())
+@if ($pagination?->hasPages())
     <nav {{ $attributes->class(['mt-16 flex items-center space-x-4 text-lg font-semibold']) }}>
-        @if($pagination->hasPrevPage())
+        @if ($pagination->hasPrevPage())
             <a href="{{ $pagination->prevPageUrl() }}">&larr;</a>
         @else
             <span>&larr;</span>
@@ -10,7 +10,7 @@
 
         <div>Page {{ $pagination->page() }} of {{ $pagination->pages() }}</div>
 
-        @if($pagination->hasNextPage())
+        @if ($pagination->hasNextPage())
             <a href="{{ $pagination->nextPageUrl() }}">&rarr;</a>
         @else
             <span>&rarr;</span>

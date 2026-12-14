@@ -1,4 +1,9 @@
-@props(['image', 'ratio' => 'auto', 'wide' => false, 'crop' => false])
+@props([
+    'image',
+    'ratio' => 'auto',
+    'wide' => false,
+    'crop' => false,
+])
 
 @php
     $width = option($wide ? 'custom.blockImageWidth.wide' : 'custom.blockImageWidth.default');

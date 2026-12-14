@@ -1,3 +1,5 @@
-<section {{ $attributes->class(['my-8 border border-slate-300 bg-white p-4 shadow-md font-semibold rounded-sm']) }}>
+<section
+    {{ $attributes->class(['my-8 rounded-sm border border-slate-300 bg-white p-4 font-semibold shadow-md']) }}
+>
     {{ $slot }}
 </section>

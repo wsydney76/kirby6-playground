@@ -56,38 +56,49 @@
 @endphp
 
 <x-layouts.app :page="$page">
-    <article class="prose prose-slate max-w-none">
+    <article class="prose max-w-none prose-slate">
         <section>
             <h2>Basic Fields</h2>
-            @foreach($basicFields as $group => $fields)
+            @foreach ($basicFields as $group => $fields)
                 <h3>{{ $group }}</h3>
                 <dl>
-                    @foreach($fields as $key => $label)
+                    @foreach ($fields as $key => $label)
                         @php
                             $field = $content->get($key);
                         @endphp
+
                         @continue($field->isEmpty())
 
                         <dt>{{ $label }}</dt>
                         <dd>
-                            @if($group === 'Links' || $key === 'urlfield')
-                                @if($url = $field->toUrl())
+                            @if ($group === 'Links' || $key === 'urlfield')
+                                @if ($url = $field->toUrl())
                                     <a href="{{ $url }}">{{ $url }}</a>
                                 @else
                                     {{ $field }}
                                 @endif
-                            @elseif($key === 'textareafield')
+                            @elseif ($key === 'textareafield')
                                 {!! $field->kirbytext() !!}
-                            @elseif(in_array($key, ['writerfield', 'writerfield2', 'writerfield3', 'listfield'], true))
+                            @elseif (in_array($key, ['writerfield', 'writerfield2', 'writerfield3', 'listfield'], true))
                                 {!! $field !!}
-                            @elseif($key === 'toggleField')
+                            @elseif ($key === 'toggleField')
                                 {{ $field->isTrue() ? 'Yay!' : 'Nope' }}
-                            @elseif(in_array($key, ['price', 'rangeField'], true))
+                            @elseif (in_array($key, ['price', 'rangeField'], true))
                                 {{ $field }} €
-                            @elseif($group === 'Colors')
-                                @if(preg_match('/\A#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})\z/i', $field->value()))
-                                    <span aria-hidden="true" style="display: inline-block; width: 1em; height: 1em; border: 1px solid currentColor; background-color: {{ $field }}"></span>
+                            @elseif ($group === 'Colors')
+                                @if (preg_match('/\A#(?:[\da-f]{3}|[\da-f]{6}|[\da-f]{8})\z/i', $field->value()))
+                                    <span
+                                        aria-hidden="true"
+                                        style="
+                                            display: inline-block;
+                                            width: 1em;
+                                            height: 1em;
+                                            border: 1px solid currentColor;
+                                            background-color: {{ $field }};
+                                        "
+                                    ></span>
                                 @endif
+
                                 {{ $field }}
                             @else
                                 {{ $field }}
@@ -101,15 +112,16 @@
         <section>
             <h2>Grouping</h2>
             <h3>Entries (Repeatable Fields)</h3>
-            @foreach(['entriestext' => 'Texts', 'entriescolor' => 'Colors', 'entriesdates' => 'Dates', 'entries' => 'Selects'] as $key => $label)
+            @foreach (['entriestext' => 'Texts', 'entriescolor' => 'Colors', 'entriesdates' => 'Dates', 'entries' => 'Selects'] as $key => $label)
                 @php
                     $entries = $content->get($key)->toEntries();
                 @endphp
+
                 @continue($entries->isEmpty())
 
                 <h4>{{ $label }}</h4>
                 <ul>
-                    @foreach($entries as $entry)
+                    @foreach ($entries as $entry)
                         <li>{{ $entry }}</li>
                     @endforeach
                 </ul>
@@ -117,19 +129,21 @@
 
             <h3>Field Group (Page Metadata)</h3>
             <dl>
-                @if($content->get('date')->isNotEmpty())
+                @if ($content->get('date')->isNotEmpty())
                     <dt>Post Date</dt>
                     <dd>{{ $content->get('date') }}</dd>
                 @endif
-                @if($author = $content->get('author')->toUser())
+
+                @if ($author = $content->get('author')->toUser())
                     <dt>Author</dt>
                     <dd>{{ $author->name() }}</dd>
                 @endif
-                @if($topics->isNotEmpty())
+
+                @if ($topics->isNotEmpty())
                     <dt>Topics</dt>
                     <dd>
                         <ul>
-                            @foreach($topics as $topic)
+                            @foreach ($topics as $topic)
                                 <li><a href="{{ $topic->url() }}">{{ $topic->title() }}</a></li>
                             @endforeach
                         </ul>
@@ -138,31 +152,43 @@
             </dl>
         </section>
 
-        @foreach($pageSelections as $group => $fields)
+        @foreach ($pageSelections as $group => $fields)
             <section>
                 <h2>{{ $group }}</h2>
-                @foreach($fields as $key => $display)
+                @foreach ($fields as $key => $display)
                     @php
                         [$label, $width, $ratio] = array_pad($display, 3, null);
                         $relatedPages = $content->get($key)->toPages();
                     @endphp
+
                     @continue($relatedPages->isEmpty())
 
                     <h3>{{ $label }}</h3>
-                    @if($width === null)
+                    @if ($width === null)
                         <ul>
-                            @foreach($relatedPages as $relatedPage)
-                                <li><a href="{{ $relatedPage->url() }}">{{ $relatedPage->title() }}</a></li>
+                            @foreach ($relatedPages as $relatedPage)
+                                <li>
+                                    <a href="{{ $relatedPage->url() }}">
+                                        {{ $relatedPage->title() }}
+                                    </a>
+                                </li>
                             @endforeach
                         </ul>
                     @else
                         <div class="flex flex-wrap gap-4">
-                            @foreach($relatedPages as $relatedPage)
-                                <a href="{{ $relatedPage->url() }}" style="width: {{ $width }}; max-width: 100%">
-                                    @if($image = $relatedPage->featuredImage()->toFile())
-                                        <x-img :image="$image" :transform="['width' => 360]"
-                                            style="width: 100%; height: auto; aspect-ratio: {{ $ratio ?? '3/2' }}; object-fit: cover; margin: 0" />
+                            @foreach ($relatedPages as $relatedPage)
+                                <a
+                                    href="{{ $relatedPage->url() }}"
+                                    style="width: {{ $width }}; max-width: 100%"
+                                >
+                                    @if ($image = $relatedPage->featuredImage()->toFile())
+                                        <x-img
+                                            :image="$image"
+                                            :transform="['width' => 360]"
+                                            style="width: 100%; height: auto; aspect-ratio: {{ $ratio ?? '3/2' }}; object-fit: cover; margin: 0"
+                                        />
                                     @endif
+
                                     {{ $relatedPage->title() }}
                                 </a>
                             @endforeach
@@ -170,17 +196,22 @@
                     @endif
                 @endforeach
 
-                @if($group === 'Relations')
-                    @foreach(['images' => 'Images (List)', 'imagescardlets' => 'Images (Cardlets)', 'images2' => 'Images (Optimized Uploads)'] as $key => $label)
+                @if ($group === 'Relations')
+                    @foreach (['images' => 'Images (List)', 'imagescardlets' => 'Images (Cardlets)', 'images2' => 'Images (Optimized Uploads)'] as $key => $label)
                         @php
                             $images = $content->get($key)->toFiles();
                         @endphp
+
                         @continue($images->isEmpty())
 
                         <h3>{{ $label }}</h3>
                         <div class="flex flex-wrap gap-4">
-                            @foreach($images as $image)
-                                <x-img :image="$image" :transform="['width' => 160]" class="m-0" />
+                            @foreach ($images as $image)
+                                <x-img
+                                    :image="$image"
+                                    :transform="['width' => 160]"
+                                    class="m-0"
+                                />
                             @endforeach
                         </div>
                     @endforeach
@@ -188,15 +219,17 @@
                     @php
                         $authors = $content->get('authors')->toUsers();
                     @endphp
-                    @if($authors->isNotEmpty())
+
+                    @if ($authors->isNotEmpty())
                         <h3>Authors</h3>
                         <ul>
-                            @foreach($authors as $author)
+                            @foreach ($authors as $author)
                                 <li>{{ $author->name() }}</li>
                             @endforeach
                         </ul>
                     @endif
-                    @if($content->get('tags')->isNotEmpty())
+
+                    @if ($content->get('tags')->isNotEmpty())
                         <h3>Tags</h3>
                         <p>{{ $content->get('tags') }}</p>
                     @endif
@@ -206,30 +239,32 @@
 
         <section>
             <h2>Complex Fields</h2>
-            @if($contact->toArray() !== [])
+            @if ($contact->toArray() !== [])
                 <h3>Object Field (Contact)</h3>
                 <x-contact :contact="$contact" />
-                @if($contact->text()->isNotEmpty())
+                @if ($contact->text()->isNotEmpty())
                     {!! $contact->text()->kirbytext() !!}
                 @endif
+
                 <x-contact :contact="$contact->test()->toObject()" heading="Additional Contact" />
             @endif
 
-            @if($addresses->isNotEmpty())
+            @if ($addresses->isNotEmpty())
                 <h3>Structure Field (Addresses)</h3>
-                @foreach($addresses as $address)
+                @foreach ($addresses as $address)
                     <div class="mb-8">
                         <h4>{{ $address->street() }}</h4>
                         <p>{{ $address->zip() }} {{ $address->city() }}</p>
-                        @if($address->description()->isNotEmpty())
+                        @if ($address->description()->isNotEmpty())
                             {!! $address->description()->kirbytext() !!}
                         @endif
+
                         <x-contact :contact="$address->contact()->toObject()" heading="Contact" />
                     </div>
                 @endforeach
             @endif
 
-            @if($blocks->isNotEmpty())
+            @if ($blocks->isNotEmpty())
                 <h3>Default Blocks Field</h3>
                 {!! $blocks->toHtml() !!}
             @endif
@@ -238,12 +273,12 @@
         <section>
             <h2>Custom fields</h2>
 
-            @if($audioTrack->get('source')->toFile())
+            @if ($audioTrack->get('source')->toFile())
                 <h3>Standalone Audio</h3>
                 <x-audio :track="$audioTrack" />
             @endif
 
-            @if($audioTrack2->get('source')->toFile())
+            @if ($audioTrack2->get('source')->toFile())
                 <h3>Standalone Audio 2</h3>
                 <x-audio :track="$audioTrack2" />
             @endif

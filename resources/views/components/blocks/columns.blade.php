@@ -1,12 +1,20 @@
-@props(['data'])
+@props([
+    'data',
+])
 
 @php
     $block = $data['block'];
-    $width = $block->width()->or('default')->value();
+    $width = $block
+        ->width()
+        ->or('default')
+        ->value();
     $bgcolor = $block->bgcolor()->value();
-    $bgcolorwidth = $block->bgcolorwidth()->or('default')->value();
+    $bgcolorwidth = $block
+        ->bgcolorwidth()
+        ->or('default')
+        ->value();
 
-    if (!$bgcolor) {
+    if (! $bgcolor) {
         $bgcolorwidth = 'default';
     } elseif ($width === 'full') {
         $bgcolorwidth = 'full';
@@ -22,17 +30,21 @@
     $backgroundStyle = $bgcolor ? 'background-color: ' . $bgcolor . ';' : null;
 @endphp
 
-@if($bgcolorwidth === 'default' && ($bgcolor || $widthClass))
-    <div {{ $attributes->class([$widthClass, $bgcolor ? 'p-8' : 'my-8'])->merge(['style' => $backgroundStyle]) }}>
+@if ($bgcolorwidth === 'default' && ($bgcolor || $widthClass))
+    <div
+        {{ $attributes->class([$widthClass, $bgcolor ? 'p-8' : 'my-8'])->merge(['style' => $backgroundStyle]) }}
+    >
         <x-layouts :layouts="$layouts" />
     </div>
-@elseif($width === 'full')
-    <div {{ $attributes->class(['full-width', $bgcolor ? 'p-8' : 'px-8 my-8'])->merge(['style' => $backgroundStyle]) }}>
+@elseif ($width === 'full')
+    <div
+        {{ $attributes->class(['full-width', $bgcolor ? 'p-8' : 'px-8 my-8'])->merge(['style' => $backgroundStyle]) }}
+    >
         <x-layouts :layouts="$layouts" />
     </div>
-@elseif($bgcolorwidth === 'full' && $bgcolor)
+@elseif ($bgcolorwidth === 'full' && $bgcolor)
     <div {{ $attributes->class(['full-width p-8'])->merge(['style' => $backgroundStyle]) }}>
-        <div class="max-w-(--breakpoint-md) mx-auto">
+        <div class="mx-auto max-w-(--breakpoint-md)">
             <div class="{{ $widthClass }}">
                 <x-layouts :layouts="$layouts" />
             </div>

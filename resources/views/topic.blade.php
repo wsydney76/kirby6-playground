@@ -5,10 +5,12 @@
     /** @var \Kirby\Cms\Page|null $latestPost */
 @endphp
 
-<x-layouts.app :page="$page"
-       main-width="xl"
-       :featured-image="$latestPost?->featuredImage()->toFile()"
-       :title="'Topic: ' . $page->title()">
+<x-layouts.app
+    :page="$page"
+    main-width="xl"
+    :featured-image="$latestPost?->featuredImage()->toFile()"
+    :title="'Topic: ' . $page->title()"
+>
     <x-topic.hierarchy :topic="$page" />
     <x-page.blocks :page="$page" />
     <x-page.cards :items="$posts->all()" :pagination="$pagination" />

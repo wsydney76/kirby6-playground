@@ -1,13 +1,15 @@
-@props(['data'])
+@props([
+    'data',
+])
 
 @php
     $block = $data['block'];
 @endphp
 
-@if($attributes->isNotEmpty())
+@if ($attributes->isNotEmpty())
     <div {{ $attributes }}>
-@endif
-{!! $block->text()->kt() !!}
-@if($attributes->isNotEmpty())
+        {!! $block->text()->kt() !!}
     </div>
+@else
+    {!! $block->text()->kt() !!}
 @endif
