@@ -13,7 +13,7 @@
     <span class="amplitude-current-time text-sm">0:00</span>
     <input
         type="range"
-        class="amplitude-song-slider w-32 accent-white opacity-50 group-has-[.amplitude-play-pause.amplitude-playing]/player:opacity-100"
+        class="amplitude-song-slider w-32 accent-white opacity-50 group-has-[.amplitude-play-pause.amplitude-playing]/player:opacity-80"
         min="0"
         max="100"
         value="0"
@@ -31,7 +31,7 @@
     >
         <button
             type="button"
-            class="inline-flex size-5 text-white/50"
+            class="mt-2 inline-flex size-5 text-white/50 transition-colors hover:text-white/80"
             x-ref="volumeButton"
             :aria-expanded="volumeOpen"
             @click="volumeOpen = !volumeOpen; if (volumeOpen) $nextTick(() => $refs.volumeSlider.focus())"
@@ -43,11 +43,7 @@
             </svg>
             <span class="sr-only">Volume</span>
         </button>
-        <div
-            class="absolute right-0 bottom-6 bg-[#43434C] p-4"
-            hidden
-            :hidden="!volumeOpen"
-        >
+        <div class="absolute right-0 bottom-6 bg-[#43434C] p-4" hidden :hidden="!volumeOpen">
             <input
                 type="range"
                 class="amplitude-volume-slider"
