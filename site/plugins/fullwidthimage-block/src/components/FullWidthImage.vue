@@ -9,7 +9,11 @@
                 @open="showSettings"
             >
                 <span class="fullwidthimage-preview">
-                    <k-image-frame :file="image" cover :ratio="`100/${heightPercent}`"></k-image-frame>
+                    <k-image-frame
+                        :file="image"
+                        cover
+                        :ratio="`100/${heightPercent}`"
+                    ></k-image-frame>
 
                     <component
                         :is="captionTag"
@@ -28,7 +32,9 @@
                         />
                     </component>
 
-                    <span v-if="copyright" class="fullwidthimage-credit">Photo: {{ copyright }}</span>
+                    <span v-if="copyright" class="fullwidthimage-credit"
+                        >Photo: {{ copyright }}</span
+                    >
                 </span>
             </k-block-figure>
             <button
@@ -63,8 +69,8 @@
 export default {
     data() {
         return {
-            copyright: "",
-            settingsOpen: false
+            copyright: '',
+            settingsOpen: false,
         };
     },
 
@@ -75,37 +81,37 @@ export default {
 
         caption: {
             get() {
-                return this.content.caption ?? "";
+                return this.content.caption ?? '';
             },
 
             set(caption) {
                 this.update({ caption });
-            }
+            },
         },
 
         captionTag() {
             const tag = this.content.tag;
-            return ["h1", "h2", "h3", "h4", "h5", "h6", "p"].includes(tag) ? tag : "div";
+            return ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'].includes(tag) ? tag : 'div';
         },
 
         settingsFields() {
             return {
-                image: { ...this.field("image"), width: "1/2", layout: "list" },
-                heightpercent: { ...this.field("heightpercent"), width: "1/2" },
-                darken: { ...this.field("darken"), width: "1/2" },
-                tag: { ...this.field("tag"), width: "1/2" }
+                image: { ...this.field('image'), width: '1/2', layout: 'list' },
+                heightpercent: { ...this.field('heightpercent'), width: '1/2' },
+                darken: { ...this.field('darken'), width: '1/2' },
+                tag: { ...this.field('tag'), width: '1/2' },
             };
         },
 
         heightPercent() {
-            const { min, max, default: defaultHeight } = this.field("heightpercent");
+            const { min, max, default: defaultHeight } = this.field('heightpercent');
             const height = Number(this.content.heightpercent || defaultHeight);
             return Number.isFinite(height) ? Math.min(max, Math.max(min, height)) : defaultHeight;
         },
 
         darken() {
-            return [true, "true", 1, "1", "on"].includes(this.content.darken);
-        }
+            return [true, 'true', 1, '1', 'on'].includes(this.content.darken);
+        },
     },
 
     methods: {
@@ -114,14 +120,14 @@ export default {
 
             this.settingsOpen = true;
             this.$refs.settingsButton?.focus();
-        }
+        },
     },
 
     watch: {
         image: {
             immediate: true,
             async handler(image, _previous, onCleanup) {
-                this.copyright = "";
+                this.copyright = '';
                 if (!image) return;
 
                 let current = true;
@@ -130,24 +136,26 @@ export default {
                 });
 
                 let endpoint;
-                if (image.startsWith("file://")) {
-                    endpoint = `files/@${encodeURIComponent(image.slice("file://".length))}`;
+                if (image.startsWith('file://')) {
+                    endpoint = `files/@${encodeURIComponent(image.slice('file://'.length))}`;
                 } else {
-                    const parts = image.split("/");
+                    const parts = image.split('/');
                     const filename = encodeURIComponent(parts.pop());
-                    const parent = parts.length ? `pages/${parts.map(encodeURIComponent).join("+")}/` : "";
+                    const parent = parts.length
+                        ? `pages/${parts.map(encodeURIComponent).join('+')}/`
+                        : '';
                     endpoint = `${parent}files/${filename}`;
                 }
 
                 try {
                     const file = await this.$api.get(`${endpoint}?select=content`);
-                    if (current) this.copyright = file.content?.copyright?.trim() ?? "";
+                    if (current) this.copyright = file.content?.copyright?.trim() ?? '';
                 } catch {
                     // The image preview can still render when its metadata is unavailable.
                 }
-            }
-        }
-    }
+            },
+        },
+    },
 };
 </script>
 

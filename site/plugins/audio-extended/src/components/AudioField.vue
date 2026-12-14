@@ -1,11 +1,18 @@
 <template>
-    <k-field :label="label" :help="help" :required="required" :disabled="disabled" class="k-audio-field">
+    <k-field
+        :label="label"
+        :help="help"
+        :required="required"
+        :disabled="disabled"
+        class="k-audio-field"
+    >
         <k-fieldset
             v-if="!showPreview"
             :disabled="disabled"
             :fields="subfields"
             :value="{ ...content }"
-            @input="update"></k-fieldset>
+            @input="update"
+        ></k-fieldset>
         <template v-else>
             <div class="k-audio-field--wrapper" :style="wrapperStyle">
                 <!-- Keep the same hit area even when no poster has been selected. -->
@@ -19,11 +26,7 @@
                     @keydown.enter.self.stop.prevent="openPosterDialog"
                     @keydown.space.self.stop.prevent="openPosterDialog"
                 >
-                    <k-image-frame
-                        v-if="poster"
-                        v-bind="poster"
-                        :cover="true"
-                    ></k-image-frame>
+                    <k-image-frame v-if="poster" v-bind="poster" :cover="true"></k-image-frame>
                 </div>
                 <div
                     class="k-audio-field--panel"
@@ -37,7 +40,8 @@
                         :disabled="disabled"
                         :value="content.title"
                         class="k-audio-field--title"
-                        @input="update({ title: $event })"></k-text-input>
+                        @input="update({ title: $event })"
+                    ></k-text-input>
 
                     <k-text-input
                         :aria-label="field('artist').label"
@@ -45,7 +49,8 @@
                         :disabled="disabled"
                         :value="content.artist"
                         class="k-audio-field--artist"
-                        @input="update({ artist: $event })"></k-text-input>
+                        @input="update({ artist: $event })"
+                    ></k-text-input>
 
                     <k-text-input
                         :aria-label="field('album').label"
@@ -53,7 +58,8 @@
                         :disabled="disabled"
                         :value="content.album ?? ''"
                         class="k-audio-field--album"
-                        @input="update({ album: $event })"></k-text-input>
+                        @input="update({ album: $event })"
+                    ></k-text-input>
 
                     <k-textarea-input
                         :buttons="false"
@@ -61,7 +67,8 @@
                         :disabled="disabled"
                         :value="content.description"
                         class="k-audio-field--description"
-                        @input="update({ description: $event })"></k-textarea-input>
+                        @input="update({ description: $event })"
+                    ></k-textarea-input>
 
                     <audio
                         v-if="audioFile"
@@ -70,7 +77,7 @@
                         class="k-audio-field--element"
                         controls
                     >
-                        <source :src="audioFile.url" :type="audioFile.mime"/>
+                        <source :src="audioFile.url" :type="audioFile.mime" />
                     </audio>
                 </div>
                 <button
@@ -84,7 +91,7 @@
                     @dblclick.stop
                     @keydown.stop
                 >
-                    <k-icon type="edit" />
+                    <k-icon type="edit"></k-icon>
                 </button>
             </div>
 
@@ -96,13 +103,16 @@
                         name="poster"
                         :disabled="!canEditPoster"
                         :value="content.poster ?? []"
-                        @input="update({ poster: $event })"></k-filepicker-field>
+                        @input="update({ poster: $event })"
+                    ></k-filepicker-field>
+
                     <k-filepicker-field
                         v-bind="field('source')"
                         name="source"
                         :disabled="disabled || field('source').disabled"
                         :value="content.source ?? []"
-                        @input="update({ source: $event })"></k-filepicker-field>
+                        @input="update({ source: $event })"
+                    ></k-filepicker-field>
 
                     <div>
                         <k-color-field
@@ -112,13 +122,17 @@
                             :placeholder="field('backgroundcolor').placeholder"
                             :options="field('backgroundcolor').options"
                             :alpha="false"
-                            @input="update({ backgroundcolor: $event })"></k-color-field>
+                            @input="update({ backgroundcolor: $event })"
+                        ></k-color-field>
                         <p
                             class="k-audio-field--contrast-status"
                             :class="{ 'k-audio-field--contrast-status-valid': contrastLevel }"
                             role="status"
                         >
-                            <k-icon :type="contrastLevel ? 'check' : 'alert'" aria-hidden="true"></k-icon>
+                            <k-icon
+                                :type="contrastLevel ? 'check' : 'alert'"
+                                aria-hidden="true"
+                            ></k-icon>
                             {{ backgroundColorStatus }}
                         </p>
                     </div>
@@ -129,7 +143,7 @@
 </template>
 
 <script>
-const DEFAULT_BACKGROUND_COLOR = "#020617";
+const DEFAULT_BACKGROUND_COLOR = '#020617';
 
 export default {
     props: {
@@ -142,16 +156,16 @@ export default {
         label: String,
         required: Boolean,
         showPreview: { type: Boolean, default: true },
-        value: [Array, Object]
+        value: [Array, Object],
     },
 
-    emits: ["input"],
+    emits: ['input'],
 
     data() {
         return {
             audioFile: null,
             poster: null,
-            settingsOpen: false
+            settingsOpen: false,
         };
     },
 
@@ -169,7 +183,7 @@ export default {
         },
 
         canEditPoster() {
-            return !this.disabled && !this.field("poster").disabled;
+            return !this.disabled && !this.field('poster').disabled;
         },
 
         sourceId() {
@@ -178,17 +192,17 @@ export default {
 
         isBackgroundColorValid() {
             const color = this.content.backgroundcolor;
-            return color == null || color === "" || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color);
+            return color == null || color === '' || /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color);
         },
 
         backgroundColorStatus() {
             if (!this.isBackgroundColorValid) {
-                return "Invalid hex color.";
+                return 'Invalid hex color.';
             }
 
             const status = this.contrastLevel
                 ? `Sufficient for ${this.contrastLevel}`
-                : "Insufficient contrast";
+                : 'Insufficient contrast';
             return `${status} (${this.backgroundContrastRatio.toFixed(2)}:1)`;
         },
 
@@ -200,14 +214,17 @@ export default {
 
             // Use the unrounded ratio and check AAA first so the status shows the highest level met.
             if (ratio >= this.contrastThresholdAAA) {
-                return "AAA";
+                return 'AAA';
             }
 
-            return ratio >= this.contrastThresholdAA ? "AA" : null;
+            return ratio >= this.contrastThresholdAA ? 'AA' : null;
         },
 
         backgroundColor() {
-            return (this.isBackgroundColorValid && this.content.backgroundcolor) || DEFAULT_BACKGROUND_COLOR;
+            return (
+                (this.isBackgroundColorValid && this.content.backgroundcolor) ||
+                DEFAULT_BACKGROUND_COLOR
+            );
         },
 
         backgroundContrastRatio() {
@@ -216,15 +233,12 @@ export default {
             }
 
             const hex = this.backgroundColor.slice(1);
-            const channels = hex.length === 3
-                ? [...hex].map(digit => digit.repeat(2))
-                : hex.match(/../g);
+            const channels =
+                hex.length === 3 ? [...hex].map((digit) => digit.repeat(2)) : hex.match(/../g);
 
-            const [red, green, blue] = channels.map(channel => {
+            const [red, green, blue] = channels.map((channel) => {
                 const srgb = parseInt(channel, 16) / 255;
-                return srgb <= 0.04045
-                    ? srgb / 12.92
-                    : ((srgb + 0.055) / 1.055) ** 2.4;
+                return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4;
             });
 
             const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
@@ -234,43 +248,43 @@ export default {
         wrapperStyle() {
             return {
                 backgroundColor: this.backgroundColor,
-                "--audio-player-background": `color-mix(in srgb, ${this.backgroundColor} 25%, white)`
+                '--audio-player-background': `color-mix(in srgb, ${this.backgroundColor} 25%, white)`,
             };
         },
     },
 
     watch: {
         settingsOpen: {
-            flush: "post",
+            flush: 'post',
             handler(open) {
                 const fields = this.$refs.settingsFields;
                 if (open && !this.disabled && fields) {
-                    Array.from(fields.children).some(field => this.$helper.focus(field));
+                    Array.from(fields.children).some((field) => this.$helper.focus(field));
                 }
-            }
+            },
         },
 
         posterId: {
             immediate: true,
             async handler(id, _previous, onCleanup) {
                 this.poster = null;
-                const item = await this.loadItem("poster", id, onCleanup);
+                const item = await this.loadItem('poster', id, onCleanup);
                 if (item?.url) {
                     this.poster = { ...item.image, src: item.url, srcset: undefined };
                 }
-            }
+            },
         },
 
         sourceId: {
             immediate: true,
             async handler(id, _previous, onCleanup) {
                 this.audioFile = null;
-                const item = await this.loadItem("source", id, onCleanup);
+                const item = await this.loadItem('source', id, onCleanup);
                 if (item?.url) {
                     this.audioFile = item;
                 }
-            }
-        }
+            },
+        },
     },
 
     methods: {
@@ -289,21 +303,21 @@ export default {
 
             // Read the live value when returning from Kirby's selection or upload dialog.
             this.$panel.dialog.open({
-                component: "k-audio-poster-dialog",
+                component: 'k-audio-poster-dialog',
                 props: {
-                    field: this.field("poster"),
+                    field: this.field('poster'),
                     getPoster: () => this.content.poster ?? [],
                     getPicker: () => this.$refs.posterPicker,
-                    setPoster: poster => this.update({ poster })
+                    setPoster: (poster) => this.update({ poster }),
                 },
                 on: {
-                    submit: () => this.$panel.dialog.close()
-                }
+                    submit: () => this.$panel.dialog.close(),
+                },
             });
         },
 
         update(values) {
-            this.$emit("input", { ...this.content, ...values });
+            this.$emit('input', { ...this.content, ...values });
         },
 
         async loadItem(name, id, onCleanup) {
@@ -318,13 +332,13 @@ export default {
 
             try {
                 const endpoint = this.field(name).endpoints.field;
-                const [item] = await this.$panel.api.get(endpoint + "/items", { items: [id] });
+                const [item] = await this.$panel.api.get(endpoint + '/items', { items: [id] });
                 return current ? item : null;
             } catch {
                 // Keep the preview hidden if the file is unavailable.
             }
-        }
-    }
+        },
+    },
 };
 </script>
 
@@ -342,8 +356,7 @@ export default {
     border: 1px solid #999;
     border-radius: 6px;
     padding: 12px;
-    background-color: #F3F7FC;
-
+    background-color: #f3f7fc;
 }
 
 .k-audio-field--contrast-status {
@@ -407,7 +420,7 @@ export default {
 }
 
 .k-audio-field--panel {
-  padding: 8px 0;
+    padding: 8px 0;
 }
 
 .k-audio-field--title,
