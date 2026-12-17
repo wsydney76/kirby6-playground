@@ -50,10 +50,42 @@
                 <path
                     d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"
                 />
+                <path
+                    d="M3 3l18 18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    style="display: none"
+                    x-show="volume === 0"
+                />
             </svg>
             <span class="sr-only">Volume</span>
         </button>
-        <div class="absolute right-0 bottom-6 bg-[#43434C] p-4" hidden :hidden="!volumeOpen">
+        <div
+            class="absolute right-0 bottom-6 mb-1 flex gap-1 bg-white/30 px-2 py-1"
+            hidden
+            :hidden="!volumeOpen"
+        >
+            <button
+                type="button"
+                class="inline-flex size-5 shrink-0"
+                :aria-label="volume > 0 ? 'Mute' : 'Unmute'"
+                @click="toggleMute()"
+            >
+                <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"
+                    />
+                    <path
+                        d="M3 3l18 18"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        style="display: none"
+                        x-show="volume === 0"
+                    />
+                </svg>
+            </button>
             <input
                 type="range"
                 aria-label="Volume"

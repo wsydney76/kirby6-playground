@@ -11,6 +11,7 @@ Alpine.store('audioPlaylist', {
     players: new Set(),
     audio: null,
     activePlayer: null,
+    lastAudibleVolume: 100,
 
     register(player) {
         this.players.add(player);
@@ -37,7 +38,7 @@ Alpine.store('audioPlaylist', {
             player.songIndex = index;
             return player.song;
         });
-        Amplitude.init({ songs, continue_next: false });
+        Amplitude.init({ songs, continue_next: false, volume: 100 });
         this.audio = Amplitude.getAudio();
         this.activePlayer = this.players.values().next().value;
 
@@ -69,8 +70,11 @@ Alpine.store('audioPlaylist', {
     },
 
     canSeek() {
-        return this.audio?.readyState >= HTMLMediaElement.HAVE_METADATA
-            && Number.isFinite(this.audio.duration) && this.audio.duration > 0;
+        return (
+            this.audio?.readyState >= HTMLMediaElement.HAVE_METADATA &&
+            Number.isFinite(this.audio.duration) &&
+            this.audio.duration > 0
+        );
     },
 
     syncPosition() {
@@ -95,7 +99,10 @@ Alpine.store('audioPlaylist', {
 
     syncVolume() {
         const volume = this.audio.muted ? 0 : Math.round(this.audio.volume * 100);
-        this.players.forEach((player) => { player.volume = volume; });
+        if (volume > 0) this.lastAudibleVolume = volume;
+        this.players.forEach((player) => {
+            player.volume = volume;
+        });
     },
 
     startTrack(player, percentage) {
@@ -147,6 +154,10 @@ Alpine.store('audioPlaylist', {
         if (this.audio && (!this.isActive(player) || !player.playing || !this.canSeek())) {
             this.startTrack(player, percentage);
         }
+    },
+
+    toggleMute(volume) {
+        this.setVolume(volume > 0 ? 0 : this.lastAudibleVolume);
     },
 
     setVolume(volume) {

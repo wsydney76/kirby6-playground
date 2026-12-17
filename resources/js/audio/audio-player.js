@@ -10,7 +10,7 @@ Alpine.data('audioPlayer', (song) => ({
     percentage: 0,
     pendingSeek: null,
     playing: false,
-    volume: 50,
+    volume: 100,
     volumeOpen: false,
 
     init() {
@@ -80,6 +80,10 @@ Alpine.data('audioPlayer', (song) => ({
     },
     setVolume(volume) {
         this.$store.audioPlaylist.setVolume(volume);
+    },
+
+    toggleMute() {
+        this.$store.audioPlaylist.toggleMute(this.volume);
     },
 
     toggleVolume() {
