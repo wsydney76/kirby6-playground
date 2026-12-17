@@ -1,6 +1,8 @@
 import Alpine from 'alpinejs';
 import Amplitude from 'amplitudejs';
 
+const volumeStorageKey = 'audioPlaylist.volume';
+
 /*
  * Alpine keeps the slider and elapsed time for each track. All players share
  * one Amplitude audio element, so switching tracks saves the outgoing position
@@ -11,13 +13,34 @@ Alpine.store('audioPlaylist', {
     players: new Set(),
     audio: null,
     activePlayer: null,
+    volume: 100,
     lastAudibleVolume: 100,
 
+    init() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(volumeStorageKey));
+            if (Number.isInteger(saved?.volume) && saved.volume >= 0 && saved.volume <= 100) {
+                this.volume = saved.volume;
+            }
+            if (this.volume > 0) {
+                this.lastAudibleVolume = this.volume;
+            } else if (
+                Number.isInteger(saved?.lastAudibleVolume) &&
+                saved.lastAudibleVolume > 0 &&
+                saved.lastAudibleVolume <= 100
+            ) {
+                this.lastAudibleVolume = saved.lastAudibleVolume;
+            }
+        } catch {
+            // Keep the default volume if storage is unavailable or invalid.
+        }
+    },
+
     register(player) {
+        player.volume = this.volume;
         this.players.add(player);
         if (this.audio) {
             player.songIndex = Amplitude.addSong(player.song);
-            this.syncVolume();
         } else if (this.players.size === 1) {
             queueMicrotask(() => this.initPlayback());
         }
@@ -38,7 +61,7 @@ Alpine.store('audioPlaylist', {
             player.songIndex = index;
             return player.song;
         });
-        Amplitude.init({ songs, continue_next: false, volume: 100 });
+        Amplitude.init({ songs, continue_next: false, volume: this.volume });
         this.audio = Amplitude.getAudio();
         this.activePlayer = this.players.values().next().value;
 
@@ -54,14 +77,7 @@ Alpine.store('audioPlaylist', {
                 if (element !== this.audio) element.pause();
             });
         });
-        this.audio.addEventListener('ended', () => {
-            if (!this.activePlayer) return;
-
-            this.activePlayer.pendingSeek = null;
-            this.activePlayer.seconds = 0;
-            this.activePlayer.percentage = 0;
-            this.syncPlayback();
-        });
+        this.audio.addEventListener('ended', (event) => this.advanceTrack(event), { capture: true });
         this.syncVolume();
     },
 
@@ -99,10 +115,48 @@ Alpine.store('audioPlaylist', {
 
     syncVolume() {
         const volume = this.audio.muted ? 0 : Math.round(this.audio.volume * 100);
+        if (volume === this.volume) return;
+
+        this.volume = volume;
         if (volume > 0) this.lastAudibleVolume = volume;
         this.players.forEach((player) => {
             player.volume = volume;
         });
+
+        try {
+            localStorage.setItem(
+                volumeStorageKey,
+                JSON.stringify({ volume, lastAudibleVolume: this.lastAudibleVolume })
+            );
+        } catch {
+            // Volume changes still apply when storage is unavailable.
+        }
+    },
+
+    advanceTrack(event) {
+        const { activePlayer } = this;
+        if (!activePlayer) return;
+
+        activePlayer.pendingSeek = null;
+        activePlayer.seconds = 0;
+        activePlayer.percentage = 0;
+        this.syncPlayback();
+
+        // Amplitude's ended listener would schedule a stop on the shared audio element.
+        event.stopImmediatePropagation();
+        this.playAdjacentTrack(activePlayer, 1);
+    },
+
+    playAdjacentTrack(player, offset) {
+        if (!this.audio) return;
+
+        const players = Array.from(this.players);
+        const index = players.findIndex((entry) => entry.songIndex === player.songIndex);
+        if (index === -1) return;
+
+        const target = players[(index + offset + players.length) % players.length];
+        this.startTrack(target, 0);
+        target.scrollIntoView();
     },
 
     startTrack(player, percentage) {

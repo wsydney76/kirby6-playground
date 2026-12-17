@@ -69,6 +69,20 @@ Alpine.data('audioPlayer', (song) => ({
         return `${this.playing ? 'Pause' : 'Play'} ${this.song?.name ?? ''}`.trim();
     },
 
+    scrollIntoView() {
+        const { $el } = this;
+        const { top, right, bottom, left } = $el.getBoundingClientRect();
+        const { clientWidth, clientHeight } = document.documentElement;
+
+        if (top < 0 || left < 0 || bottom > clientHeight || right > clientWidth) {
+            $el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
+    },
+
+    playAdjacentTrack(offset) {
+        this.$store.audioPlaylist.playAdjacentTrack(this.player, offset);
+    },
+
     togglePlayback() {
         this.$store.audioPlaylist.togglePlayback(this.player);
     },
