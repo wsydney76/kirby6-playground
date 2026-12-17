@@ -9,8 +9,14 @@
 
 @if ($file)
     <div
-        {{ $attributes->class(['not-prose my-8 flex overflow-hidden rounded-md bg-slate-950 text-white']) }}
-        @if($track->get('backgroundcolor')->isNotEmpty()) style="background-color: {{ $track->get('backgroundcolor') }}" @endif
+        {{
+            $attributes->class([
+                'not-prose my-8 flex overflow-hidden rounded-md bg-slate-950 text-white outline-2 outline-offset-2 outline-transparent',
+                'motion-safe:transition-[outline-color] motion-safe:duration-300',
+                'has-[[data-current-track=true]]:outline-[color:color-mix(in_srgb,var(--audio-background,var(--color-slate-950))_75%,white)]',
+            ])
+        }}
+        @if($track->get('backgroundcolor')->isNotEmpty()) style="--audio-background: {{ $track->get('backgroundcolor') }}; background-color: var(--audio-background)" @endif
     >
         @if ($poster)
             <figure class="shrink-0">

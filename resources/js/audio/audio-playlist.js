@@ -13,6 +13,7 @@ Alpine.store('audioPlaylist', {
     players: new Set(),
     audio: null,
     activePlayer: null,
+    hasStartedPlayback: false,
     volume: 100,
     lastAudibleVolume: 100,
 
@@ -72,6 +73,7 @@ Alpine.store('audioPlaylist', {
         this.audio.addEventListener('volumechange', () => this.syncVolume());
         this.audio.addEventListener('pause', () => this.syncPlayback());
         this.audio.addEventListener('play', () => {
+            this.hasStartedPlayback = true;
             this.syncPlayback();
             document.querySelectorAll('audio').forEach((element) => {
                 if (element !== this.audio) element.pause();

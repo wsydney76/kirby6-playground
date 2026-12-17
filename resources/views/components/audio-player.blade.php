@@ -16,6 +16,7 @@
 <div
     {{ $attributes->class(['mt-8 flex flex-wrap items-center gap-3']) }}
     x-data="audioPlayer({{ Js::from($song) }})"
+    :data-current-track="isCurrentTrack"
 >
     <span class="text-sm" x-text="elapsedLabel">00:00</span>
     <input
@@ -101,10 +102,11 @@
     <div class="flex shrink-0 items-center gap-1">
         <button
             type="button"
-            class="inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-white/60 transition-colors hover:text-white focus-visible:text-white"
+            class="inline-flex size-6 items-center justify-center rounded-full text-white/60 transition-colors focus-visible:text-white enabled:cursor-pointer enabled:hover:text-white disabled:opacity-40"
             aria-label="Previous track"
             style="display: none"
             x-show="$store.audioPlaylist.players.size > 1"
+            :disabled="!isCurrentTrack"
             @click="playAdjacentTrack(-1)"
         >
             <svg aria-hidden="true" class="size-3.5" viewBox="0 0 24 24" fill="currentColor">
@@ -142,10 +144,11 @@
 
         <button
             type="button"
-            class="inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-white/60 transition-colors hover:text-white focus-visible:text-white"
+            class="inline-flex size-6 items-center justify-center rounded-full text-white/60 transition-colors focus-visible:text-white enabled:cursor-pointer enabled:hover:text-white disabled:opacity-40"
             aria-label="Next track"
             style="display: none"
             x-show="$store.audioPlaylist.players.size > 1"
+            :disabled="!isCurrentTrack"
             @click="playAdjacentTrack(1)"
         >
             <svg aria-hidden="true" class="size-3.5" viewBox="0 0 24 24" fill="currentColor">

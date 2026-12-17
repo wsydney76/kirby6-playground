@@ -65,6 +65,10 @@ Alpine.data('audioPlayer', (song) => ({
     get durationLabel() {
         return this.duration > 0 ? this.formatTime(this.duration) : '—';
     },
+    get isCurrentTrack() {
+        const playlist = this.$store.audioPlaylist;
+        return playlist.hasStartedPlayback && playlist.isActive(this.player);
+    },
     get playLabel() {
         return `${this.playing ? 'Pause' : 'Play'} ${this.song?.name ?? ''}`.trim();
     },
